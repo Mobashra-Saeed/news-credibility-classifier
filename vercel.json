@@ -5,6 +5,7 @@
   ],
   "routes": [
     { "src": "/api/predict", "dest": "api/index.py" },
+    { "src": "/api/metrics", "dest": "api/index.py" },
     { "src": "/(.*)", "dest": "public/$1" }
   ]
 }

@@ -28,7 +28,7 @@ flowchart TD
     E --> F[Fit TF-IDF on training text]
     F --> G[Train GBC and comparison models]
     G --> H[Evaluate held-out test set]
-    H --> I[Export tfidf_vectorizer.pkl and gbc_model.pkl]
+    H --> I[Export model pickles and metrics.json]
 ```
 
 ### Browser inference
@@ -37,11 +37,12 @@ flowchart TD
 flowchart TD
     A[Browser: public/index.html] -->|POST text as JSON| B[Flask: api/index.py]
     C[Serialized TF-IDF vectorizer] --> B
-    D[Serialized GBC model] --> B
+    D[Selected LR or GBC model] --> B
     B --> E[Clean and transform text]
-    E --> F[GBC predict and predict_proba]
+    E --> F[Predict and calculate class probability]
     F --> G[Return prediction and confidence]
     G -->|JSON response| A
+    A -->|GET /api/metrics| B
 ```
 
 ## Data and Leakage Controls
@@ -55,32 +56,19 @@ The repository contains both ISOT CSV partitions:
 
 The model does not use `title`, `subject`, or `date`. The notebook's manual-test partitions also remove only the final 10 rows from each data frame. Remaining content is shuffled before splitting; the class labels are derived entirely from the source CSV partition (`Fake.csv = 0`, `True.csv = 1`).
 
-The notebook applies lowercase conversion, bracket removal, URL removal, HTML-tag removal, whitespace/newline normalization, and removal of punctuation and digit-containing tokens. At runtime, `api/index.py` uses the same lowercase, bracket, non-word, URL, HTML, and newline operations, but it does not remove punctuation through the second replacement or remove digit-containing tokens. Accordingly, the browser/API preprocessing is slightly less restrictive than notebook preprocessing. This difference should be resolved before making strong production or cross-dataset claims from new inputs.
+The notebook and API apply the same text-cleaning steps: lowercase conversion, bracket and URL removal, non-word and punctuation removal, HTML-tag and newline normalization, and removal of tokens containing digits.
 
 ## Text Representation and Model
 
 `TfidfVectorizer` converts each cleaned article body into a sparse term-frequency/inverse-document-frequency matrix. Default scikit-learn vectorizer settings are used in the notebook; no n-gram range or explicit stop-word list is configured. The fitted vectorizer contains 95,396 vocabulary features.
 
-The deployed `GradientBoostingClassifier` is configured in the notebook with `random_state=42` and is serialized through Joblib as `gbc_model.pkl`. Inspection of the serialized artifact also shows 100 estimators, a learning rate of `0.1`, and 95,396 input features.
+The evaluated `GradientBoostingClassifier` is serialized through Joblib as `gbc_model.pkl`. When trained in the notebook, Logistic Regression is also saved as `lr_model.pkl`. The API loads the model pickles found in the repository root and defaults to GBC when available.
 
-The served API computes `predict_proba` for each class and reports `max(probabilities) * 100`, rounded to one decimal place. Because the implementation uses GBC, `predict_proba` is available. The API fallback branch for a model without probability support is present in code, but the deployed GBC has the required method.
+The API reports the selected classifier's predicted-class probability, rounded to one decimal place. This probability describes model alignment with ISOT text patterns, not factual truth.
 
 ## Evaluation
 
-The notebook reserves 25% of the prepared data for testing and trains on 75%. The executed notebook reports the following held-out classification reports:
-
-| Model | Accuracy | Fake precision / recall / F1 | Real precision / recall / F1 | Test support |
-|---|---:|---|---|---:|
-| Logistic Regression | 0.99 | 0.99 / 0.98 / 0.99 | 0.98 / 0.99 / 0.99 | 11,220 |
-| Decision Tree | 1.00 | 1.00 / 1.00 / 1.00 | 1.00 / 1.00 / 1.00 | 11,220 |
-| Gradient Boosting | 1.00 | 1.00 / 1.00 / 1.00 | 1.00 / 1.00 / 1.00 | 11,220 |
-| Random Forest | 0.99 | 0.99 / 0.99 / 0.99 | 0.99 / 0.99 / 0.99 | 11,220 |
-
-The support table has 5,902 fake-news examples and 5,318 true-news examples. Accuracy is the fraction of test articles assigned to the correct class. Precision measures the fraction of positive predictions that match the label; recall measures the fraction of labeled examples detected; F1 is the harmonic mean of precision and recall.
-
-The static interface also displays benchmark percentages (`98.6%`, `98.1%`, `95.1%`, `92.5%`) and identifies GBC as deployed. Those values are visual presentation labels rather than metrics reproduced by the executed notebook cells; the notebook's report output is the numerical evidence retained in the repository.
-
-The train/test split in the notebook does not set a random seed. Although the tree and ensemble classifiers set `random_state=42`, exact rerunning of the split is not guaranteed. The notebook therefore records model training reproducibility, but not a fully deterministic train/test partition.
+The notebook reserves 25% of the prepared data for testing with `random_state=42`. Its final evaluation cell writes the active model name and `classification_report(y_test, y_pred, output_dict=True)` to `metrics.json`. `GET /api/metrics` serves that saved report for the UI's held-out ISOT test-set metrics table; prediction requests do not compute evaluation metrics.
 
 ## API Behavior
 
@@ -92,9 +80,12 @@ Request:
 
 ```json
 {
-  "text": "Article body or headline text"
+  "text": "Article body or headline text",
+  "model": "gbc"
 }
 ```
+
+The `model` field is optional. Supported values are `gbc` and `lr`; when omitted, the API uses GBC when available, otherwise LR. LR inference is available after the notebook has saved `lr_model.pkl`.
 
 Successful response:
 
@@ -102,17 +93,21 @@ Successful response:
 {
   "prediction": "Not A Fake News",
   "confidence": 99.1,
+  "model": "gbc",
   "status": "success"
 }
 ```
 
+`GET /api/metrics?model=gbc` returns the saved `classification_report` for the requested model. Use `lr` to retrieve Logistic Regression metrics. Per-model reports are selected when available; a legacy single-report file is returned only for the model it identifies. The endpoint returns `404` with a JSON error if the requested model's metrics or the metrics file has not been generated.
+
 The API uses these HTTP outcomes:
 
 - `200`: a non-empty text value was transformed and classified.
-- `400`: `text` is missing or contains only whitespace.
-- `500`: model loading, JSON processing, transformation, or prediction failed; the response contains the exception text.
+- `400`: the request JSON, model key, or `text` value is invalid.
+- `404`: a requested model is not available, or evaluation metrics have not been generated.
+- `500`: model prediction or metrics loading failed; the API returns a JSON error.
 
-The browser displays `Not A Fake News` as "Authentic / Real News" and `Fake News` as "Potential Unverified / Fake News." These UI phrases are presentation labels: the model performs binary ISOT-style classification and does not independently verify facts or claims.
+The browser labels probabilities and held-out metrics as ISOT text-pattern classification results. They are not factual truth scores or independent verification of claims.
 
 ## Repository Structure
 
@@ -122,9 +117,11 @@ The browser displays `Not A Fake News` as "Authentic / Real News" and `Fake News
 | `Fake.csv` | ISOT fake-news partition with 23,481 rows. |
 | `True.csv` | ISOT true-news partition with 21,417 rows. |
 | `tfidf_vectorizer.pkl` | Fitted 95,396-feature TF-IDF vectorizer. |
-| `gbc_model.pkl` | Serialized 100-estimator Gradient Boosting classifier. |
-| `api/index.py` | Flask app and `/api/predict` endpoint. |
-| `public/index.html` | Static interface with sample articles, word count, request handling, and result rendering. |
+| `gbc_model.pkl` | Serialized Gradient Boosting classifier used as the primary model when available. |
+| `lr_model.pkl` | Optional serialized Logistic Regression classifier for model selection. |
+| `metrics.json` | Held-out test-set `classification_report` for the active evaluated model, generated by the notebook. |
+| `api/index.py` | Flask app, `/api/predict`, and `/api/metrics` endpoints. |
+| `public/index.html` | Interface with sample articles, predictions, and a dynamic held-out metrics table. |
 | `vercel.json` | Vercel Python/static build and route configuration. |
 | `requirements.txt` | Flask, scikit-learn, and Joblib runtime dependencies. |
 | `run_project.bat` | Existing Windows helper that activates `.venv` and opens Jupyter Notebook. |
@@ -144,11 +141,13 @@ python -m pip install --upgrade pip
 python -m pip install -r requirements.txt
 ```
 
-Start the Flask API:
+Start the local app (Flask serves both the browser interface and prediction API):
 
 ```powershell
 python -m flask --app api/index.py run --port 5000
 ```
+
+Open `http://127.0.0.1:5000/` in your browser. Keep this terminal open while using the app.
 
 Test the endpoint in a second PowerShell window:
 
@@ -156,6 +155,8 @@ Test the endpoint in a second PowerShell window:
 $body = @{ text = "WASHINGTON (Reuters) - The Senate passed legislation today." } | ConvertTo-Json
 Invoke-RestMethod -Uri "http://127.0.0.1:5000/api/predict" -Method Post -ContentType "application/json" -Body $body
 ```
+
+To select an available model explicitly, include `"model": "lr"` or `"model": "gbc"` in the JSON body. If omitted, the API defaults to GBC when available.
 
 Open the notebook from the repository root:
 
@@ -174,6 +175,8 @@ python -m pip install -r requirements.txt
 python -m flask --app api/index.py run --port 5000
 ```
 
+Open `http://127.0.0.1:5000/` in your browser.
+
 Test in a second terminal:
 
 ```bash
@@ -186,13 +189,9 @@ python -m jupyter notebook news-credibility.ipynb
 
 ### Static interface
 
-```bash
-python -m http.server 5500 --directory public
-```
+For local use, serve the interface and API together with the Flask command above. The page posts to the same-origin `/api/predict` route; a separate static server such as `python -m http.server` will not proxy API requests.
 
-Open `http://127.0.0.1:5500/`. The browser calls `/api/predict` on the page's origin, so local use requires routing that path to port 5000 or changing the fetch URL to `http://127.0.0.1:5000/api/predict`.
-
-Run the notebook cells from top to bottom to rebuild both Joblib artifacts.
+Run the notebook cells from top to bottom to export the vectorizer, available classifier pickles, and `metrics.json`. The final evaluation cell trains and saves GBC and writes its held-out classification report.
 
 There is no automated unit-test suite or test command in the repository. Validation currently consists of the executed notebook's held-out classification reports and manual `curl` or PowerShell requests against `/api/predict`.
 
@@ -201,6 +200,7 @@ There is no automated unit-test suite or test command in the repository. Validat
 `vercel.json` routes:
 
 - `/api/predict` to `api/index.py` using `@vercel/python`.
+- `/api/metrics` to `api/index.py` using `@vercel/python`.
 - Other routes to files under `public/` using `@vercel/static`.
 
 After installing the Vercel CLI and authenticating, deploy from the repository root:
@@ -218,7 +218,5 @@ Vercel deploys the same local pickle artifacts. The runtime therefore needs the 
 - Predictions are based on the wording and style of ISOT article text; they are not evidence of factual correctness.
 - The class distributions and vocabulary reflect the supplied dataset and may not transfer to current news, other languages, satire, opinion, or domains outside the training corpus.
 - The notebook removes source metadata, but document duplicates, shared boilerplate, or temporal and editorial patterns may still encode dataset-specific structure not visible as explicit `title`, `subject`, or `date` features.
-- The notebook and API currently contain a preprocessing mismatch for punctuation and digit-containing tokens.
-- The train/test split is not explicitly seeded, so exact partition-dependent metric reruns require updating the split call to include a fixed `random_state`.
 - No automated tests, calibration analysis, confusion matrix export, or cross-validation procedure is included in the repository.
 - `predict_proba` is returned as a confidence score, but this is model class probability, not an external estimate of factual truth or confidence in real-world news verification.

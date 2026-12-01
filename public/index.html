@@ -1,3 +1,17 @@
+<!-- 
+for jupyter cells:
+cd "D:\AI-ML Project\news-credibility-ml"
+.\.venv\Scripts\Activate.ps1
+python -m jupyter notebook .\news-credibility.ipynb -->
+
+
+
+<!-- for app:  
+cd "D:\AI-ML Project\news-credibility-ml"
+.\.venv\Scripts\Activate.ps1
+python -m flask --app api/index.py run --port 5000 --> 
+
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -87,42 +101,6 @@
       margin-bottom: 28px;
     }
 
-    /* Stats Grid */
-    .stats-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 14px;
-      margin-bottom: 28px;
-    }
-
-    .stat-card {
-      background: white;
-      padding: 14px 18px;
-      border-radius: 14px;
-      border: 1px solid #e2e8f0;
-      box-shadow: 0 2px 4px rgba(0,0,0,0.02);
-      transition: transform 0.2s ease, box-shadow 0.2s ease;
-    }
-
-    .stat-card:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 8px 16px rgba(0,0,0,0.05);
-    }
-
-    .stat-card .val {
-      font-size: 20px;
-      font-weight: 800;
-      color: var(--slate-dark);
-    }
-
-    .stat-card .lbl {
-      font-size: 12px;
-      font-weight: 600;
-      color: var(--slate-muted);
-      text-transform: uppercase;
-      letter-spacing: 0.5px;
-    }
-
     /* Main Card */
     .main-card {
       background: var(--card-bg);
@@ -165,6 +143,30 @@
       background: var(--primary-light);
       border-color: #c7d2fe;
       color: var(--primary);
+    }
+
+    .model-selector-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin: 0 0 16px;
+    }
+
+    .model-selector-row label {
+      color: var(--slate-muted);
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .model-selector-row select {
+      max-width: 100%;
+      padding: 8px 34px 8px 12px;
+      border: 1px solid #cbd5e1;
+      border-radius: 9px;
+      background: white;
+      color: var(--slate-dark);
+      font-size: 13px;
+      font-weight: 600;
     }
 
     /* Textarea Box */
@@ -337,55 +339,73 @@
     .authentic .progress-fill { background: #059669; }
     .fake .progress-fill { background: #e11d48; }
 
-    /* Model Benchmarks Panel */
-    .benchmark-panel {
-      margin-top: 28px;
-      padding-top: 20px;
-      border-top: 1px dashed #cbd5e1;
+    .metrics-panel {
+      margin-top: 24px;
+      padding: 24px;
+      background: var(--card-bg);
+      border: 1px solid rgba(226, 232, 240, 0.8);
+      border-radius: 20px;
+      box-shadow: 0 12px 28px -16px rgba(0, 0, 0, 0.12);
     }
 
-    .benchmark-title {
-      font-size: 13px;
-      font-weight: 700;
+    .metrics-panel h2 {
+      font-size: 18px;
+      margin-bottom: 6px;
+    }
+
+    .metrics-note,
+    .metrics-status,
+    .metrics-model {
       color: var(--slate-muted);
-      text-transform: uppercase;
-      letter-spacing: 0.5px;
-      margin-bottom: 12px;
-    }
-
-    .models-list {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 10px;
-    }
-
-    .model-item {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      background: #f8fafc;
-      padding: 8px 14px;
-      border-radius: 10px;
-      border: 1px solid #f1f5f9;
       font-size: 13px;
-      font-weight: 600;
-      color: var(--slate-dark);
+      line-height: 1.5;
     }
 
-    .model-item.active {
-      background: var(--primary-light);
-      border-color: #c7d2fe;
-      color: var(--primary);
-    }
-
-    .model-tag {
-      font-size: 10px;
-      padding: 2px 6px;
-      border-radius: 4px;
-      background: var(--primary);
-      color: white;
+    .metrics-model {
+      margin-top: 12px;
       font-weight: 700;
-      margin-left: 6px;
+    }
+
+    .metrics-accuracy {
+      display: inline-flex;
+      margin: 8px 0 4px;
+      padding: 8px 12px;
+      border: 1px solid #c7d2fe;
+      border-radius: 999px;
+      background: var(--primary-light);
+      color: var(--primary);
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    .metrics-table-wrap {
+      margin-top: 12px;
+      overflow-x: auto;
+    }
+
+    #metricsTable {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: 13px;
+    }
+
+    #metricsTable th,
+    #metricsTable td {
+      padding: 10px 12px;
+      border-bottom: 1px solid #e2e8f0;
+      white-space: nowrap;
+    }
+
+    #metricsTable th {
+      color: var(--slate-muted);
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+    }
+
+    #metricsTable tbody tr:last-child td {
+      border-bottom: 0;
     }
 
     /* Footer */
@@ -410,27 +430,11 @@
   <div class="container">
 
     <div class="header-badge">
-      <span class="dot"></span> NLP Engine v1.0 • Gradient Boosting Classifier
+      <span class="dot"></span> NLP Engine v1.0 • <span id="selectedModelLabel">Gradient Boosting Classifier</span>
     </div>
 
     <h1>News Credibility Engine</h1>
-    <p class="subtitle">Evaluate news text against our model benchmarked on 44,000+ ISOT articles using TF-IDF feature extraction.</p>
-
-    <!-- Stats Bar -->
-    <div class="stats-grid">
-      <div class="stat-card">
-        <div class="val">98.6%</div>
-        <div class="lbl">Model Accuracy</div>
-      </div>
-      <div class="stat-card">
-        <div class="val">44,000+</div>
-        <div class="lbl">Corpus Size</div>
-      </div>
-      <div class="stat-card">
-        <div class="val">GBC</div>
-        <div class="lbl">Classifier</div>
-      </div>
-    </div>
+    <p class="subtitle">Classifies article text using TF-IDF and Gradient Boosting, based on patterns learned from the ISOT dataset.</p>
 
     <!-- Main Interactive Card -->
     <div class="main-card">
@@ -439,6 +443,14 @@
         <span class="sample-lbl">Try Sample Text:</span>
         <button class="sample-btn" onclick="loadSample('real')">📰 Real Article Snippet</button>
         <button class="sample-btn" onclick="loadSample('fake')">⚠️ Clickbait Snippet</button>
+      </div>
+
+      <div class="model-selector-row">
+        <label for="modelSelect">Prediction model</label>
+        <select id="modelSelect">
+          <option value="gbc" selected>Gradient Boosting Classifier</option>
+          <option value="lr">Logistic Regression</option>
+        </select>
       </div>
 
       <div class="textarea-wrapper">
@@ -459,15 +471,15 @@
         <div class="result-header">
           <div class="result-icon" id="resIcon">✓</div>
           <div>
-            <div class="result-title" id="resTitle">Authentic Article</div>
-            <div class="result-desc" id="resDesc">Text patterns align with verified editorial standards in our dataset.</div>
+            <div class="result-title" id="resTitle">ISOT text classification</div>
+            <div class="result-desc" id="resDesc">This model classifies text patterns; it does not verify whether an article is factually true.</div>
           </div>
         </div>
 
         <!-- Confidence Progress Bar -->
         <div class="confidence-section">
           <div class="confidence-meta">
-            <span>Prediction Confidence Score</span>
+            <span>Model class probability for ISOT text patterns (not factual truth)</span>
             <span id="confidenceVal">0%</span>
           </div>
           <div class="progress-track">
@@ -475,31 +487,29 @@
           </div>
         </div>
       </div>
-
-      <!-- Benchmark Model Comparison -->
-      <div class="benchmark-panel">
-        <div class="benchmark-title">ISOT Corpus Model Benchmark Comparison</div>
-        <div class="models-list">
-          <div class="model-item active">
-            <span>Gradient Boosting<span class="model-tag">DEPLOYED</span></span>
-            <strong>98.6%</strong>
-          </div>
-          <div class="model-item">
-            <span>Random Forest</span>
-            <strong>98.1%</strong>
-          </div>
-          <div class="model-item">
-            <span>Decision Tree</span>
-            <strong>95.1%</strong>
-          </div>
-          <div class="model-item">
-            <span>Logistic Regression</span>
-            <strong>92.5%</strong>
-          </div>
-        </div>
-      </div>
-
     </div>
+
+    <section class="metrics-panel" aria-labelledby="metricsTitle">
+      <h2 id="metricsTitle">Held-out ISOT test set evaluation metrics</h2>
+      <p class="metrics-note">These metrics describe classification against held-out ISOT dataset labels. They do not verify factual truth.</p>
+      <p class="metrics-accuracy" id="metricsAccuracy" aria-live="polite">Overall test accuracy: Not available</p>
+      <p class="metrics-model" id="metricsModel" hidden></p>
+      <p class="metrics-status" id="metricsStatus" role="status">Loading evaluation metrics...</p>
+      <div class="metrics-table-wrap">
+        <table id="metricsTable" hidden>
+          <thead>
+            <tr>
+              <th scope="col">Class</th>
+              <th scope="col">Precision</th>
+              <th scope="col">Recall</th>
+              <th scope="col">F1-score</th>
+              <th scope="col">Support</th>
+            </tr>
+          </thead>
+          <tbody id="metricsRows"></tbody>
+        </table>
+      </div>
+    </section>
 
     <footer>
       Engineered by <strong>Mobashra Saeed</strong> • View source on <a href="https://github.com/Mobashra-Saeed" target="_blank">GitHub</a>
@@ -523,13 +533,104 @@
     function loadSample(type) {
       const textarea = document.getElementById('newsInput');
       if (type === 'real') {
-        textarea.value = "WASHINGTON (Reuters) - The U.S. Senate passed landmark legislation today targeting infrastructure development across renewable energy and transportation networks. The bipartisan bill was approved with a 68-32 majority vote following weeks of debate.";
+        textarea.value = `LONDON, Nov 29 (Reuters) - OPEC+ failed to agree on key issues at Sunday's meeting after Iraq ‌held up an oil production capacity assessment, leaving little clarity on the group's 2027 output policy as the Iran war and pressure from Washington create rifts in the alliance. The group has kept its current oil output targets unchanged, OPEC+ member Algeria said, opens new tab after the meeting, and delegates said they would be maintained for the first quarter of 2027. OPEC+ in a statement after the meeting did not list quotas that will apply next year, in a departure ​from its earlier practice.`;
       } else {
-        textarea.value = "BREAKING: Secret government documents leaked online reveal shock plot to replace currency next week! Share this before officials force social media platforms to delete this news!";
+        textarea.value = "Donald Trump just couldn t wish all Americans a Happy New Year and leave it at that. Instead, he had to give a shout out to his enemies, haters and  the very dishonest fake news media.  The former reality show star had just one job to do and he couldn t do it. As our Country rapidly grows stronger and smarter, I want to wish all of my friends, supporters, enemies, haters, and even the very dishonest Fake News Media, a Happy and Healthy New Year,  President Angry Pants tweeted.  2018 will be a great year for America! As our Country rapidly grows stronger and smarter, I want to wish all of my friends, supporters, enemies, haters, and even the very dishonest Fake News Media, a Happy and Healthy New Year. 2018 will be a great year for America!  Donald J. Trump (@realDonaldTrump) December 31, 2017Trump s tweet went down about as welll as you d expect.What kind of president sends a New Year s greeting like this despicable, petty, infantile gibberish? Only Trump! His lack of decency won t even allow him to rise above the gutter long enough to wish the American citizens a happy new year! "
       }
       updateWordCount();
       document.getElementById('result-card').style.display = 'none';
     }
+
+    const modelLabels = {
+      gbc: "Gradient Boosting Classifier",
+      lr: "Logistic Regression"
+    };
+
+    function updateSelectedModelLabel(modelKey) {
+      document.getElementById('selectedModelLabel').textContent =
+        modelLabels[modelKey] || modelLabels.gbc;
+    }
+
+    async function loadMetrics(modelKey = document.getElementById('modelSelect').value) {
+      const status = document.getElementById('metricsStatus');
+      const modelName = document.getElementById('metricsModel');
+      const accuracySummary = document.getElementById('metricsAccuracy');
+      const table = document.getElementById('metricsTable');
+      const rowsElement = document.getElementById('metricsRows');
+
+      try {
+        const response = await fetch(`/api/metrics?model=${encodeURIComponent(modelKey)}`);
+        const contentType = response.headers.get('content-type') || '';
+        if (!contentType.toLowerCase().includes('application/json')) {
+          throw new Error('Metrics endpoint returned a non-JSON response. Restart the updated Flask server and check /api/metrics.');
+        }
+        const data = await response.json();
+        if (!response.ok) {
+          throw new Error(data.error || 'Evaluation metrics could not be loaded.');
+        }
+
+        const report = data.classification_report;
+        if (!report || typeof report !== 'object') {
+          throw new Error('The evaluation metrics response has an invalid format.');
+        }
+
+        accuracySummary.textContent =
+          typeof report.accuracy === 'number' && Number.isFinite(report.accuracy)
+            ? `Overall test accuracy: ${(report.accuracy * 100).toFixed(1)}%`
+            : 'Overall test accuracy: Not available';
+
+        const rows = Object.entries(report).filter(([, values]) =>
+          values &&
+          typeof values === 'object' &&
+          ['precision', 'recall', 'f1-score', 'support'].every(
+            metric => Number.isFinite(Number(values[metric]))
+          )
+        );
+        if (rows.length === 0) {
+          throw new Error('The evaluation report does not contain class metrics.');
+        }
+
+        const classNames = {
+          '0': 'Fake-news class (0)',
+          '1': 'Real-news class (1)',
+          'macro avg': 'Macro average',
+          'weighted avg': 'Weighted average'
+        };
+        rowsElement.replaceChildren();
+        for (const [label, values] of rows) {
+          const row = document.createElement('tr');
+          const cells = [
+            classNames[label] || label,
+            Number(values.precision).toFixed(3),
+            Number(values.recall).toFixed(3),
+            Number(values['f1-score']).toFixed(3),
+            new Intl.NumberFormat().format(Number(values.support))
+          ];
+          for (const value of cells) {
+            const cell = document.createElement('td');
+            cell.textContent = value;
+            row.appendChild(cell);
+          }
+          rowsElement.appendChild(row);
+        }
+
+        modelName.textContent = `Evaluated model: ${data.active_model || 'Unknown model'}`;
+        modelName.hidden = false;
+        status.hidden = true;
+        table.hidden = false;
+      } catch (error) {
+        table.hidden = true;
+        accuracySummary.textContent = 'Overall test accuracy: Not available';
+        status.hidden = false;
+        status.textContent = error.message;
+      }
+    }
+
+    document.getElementById('modelSelect').addEventListener('change', event => {
+      const selectedModel = event.target.value;
+      updateSelectedModelLabel(selectedModel);
+      loadMetrics(selectedModel);
+    });
 
     async function analyzeNews() {
       const text = document.getElementById('newsInput').value;
@@ -539,6 +640,7 @@
       const submitBtn = document.getElementById('submitBtn');
       const progressFill = document.getElementById('progressFill');
       const confidenceVal = document.getElementById('confidenceVal');
+      const selectedModel = document.getElementById('modelSelect').value;
 
       if (!text.trim()) {
         alert("Please paste or type news text to evaluate.");
@@ -555,14 +657,16 @@
         const response = await fetch('/api/predict', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ text })
+          body: JSON.stringify({ text, model: selectedModel })
         });
 
         const data = await response.json();
+        await loadMetrics(data.model || selectedModel);
 
         if (data.prediction) {
+          updateSelectedModelLabel(data.model || selectedModel);
           resultCard.style.display = "block";
-          const conf = data.confidence || 98.6;
+          const conf = data.confidence;
           confidenceVal.innerText = conf + "%";
 
           setTimeout(() => {
@@ -572,25 +676,28 @@
           if (data.prediction === "Not A Fake News") {
             resultCard.className = "authentic";
             document.getElementById('resIcon').innerText = "✓";
-            document.getElementById('resTitle').innerText = "Result: Authentic / Real News";
-            document.getElementById('resDesc').innerText = "The GBC model evaluated high lexical alignment with verified ISOT news articles.";
+            document.getElementById('resTitle').innerText = "Result: ISOT real-news text class";
+            document.getElementById('resDesc').innerText = "The text patterns match the real-news class in the ISOT training data. This is not a fact check.";
           } else {
             resultCard.className = "fake";
             document.getElementById('resIcon').innerText = "✕";
-            document.getElementById('resTitle').innerText = "Result: Potential Unverified / Fake News";
-            document.getElementById('resDesc').innerText = "The model detected stylistic and linguistic features common in sensationalized or unverified content.";
+            document.getElementById('resTitle').innerText = "Result: ISOT fake-news text class";
+            document.getElementById('resDesc').innerText = "The text patterns match the fake-news class in the ISOT training data. This is not a fact check.";
           }
         } else {
           alert("Error: " + (data.error || "Failed to analyze text."));
         }
       } catch (err) {
-        alert("Server error connecting to Vercel function.");
+        console.error("Prediction request failed:", err);
+        alert("Could not connect to the prediction service. Check that the app server is running.");
       } finally {
         btnText.innerText = "Analyze Article";
         btnSpinner.style.display = "none";
         submitBtn.disabled = false;
       }
     }
+
+    loadMetrics();
   </script>
 </body>
 </html>
