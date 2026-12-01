@@ -1,20 +1,20 @@
 # News Credibility Classification Engine
 
-This undergraduate thesis project investigates binary classification of news text with the ISOT Fake and Real News dataset. It assigns each article body to either `Fake News` or `Not A Fake News` using a TF-IDF representation and a Gradient Boosting Classifier (GBC). The repository contains the reproducible notebook used for data preparation and model comparison, serialized inference artifacts, a Flask prediction API, and a static browser interface deployed through Vercel.
+This project demonstrates binary classification of submitted news text with the ISOT Fake and Real News dataset. It assigns text to either `Fake News` or `Not A Fake News` using TF-IDF with a selectable Gradient Boosting Classifier (GBC) or Logistic Regression model. The repository contains a notebook for data preparation and model comparison, serialized inference artifacts, a Flask prediction API, and a static browser interface configured for Vercel deployment.
 
 **Live Demo:** [news-credibility-classifier.vercel.app](https://news-credibility-classifier.vercel.app/)
 
-The deployed model receives article text only. Article metadata is excluded from training and inference: the notebook removes `title`, `subject`, and `date` before TF-IDF fitting, preventing publication source, category, or date cues from becoming available as direct features. The system is designed for the ISOT classification setting and should be interpreted as a text-style classification study rather than a general fact-checking or source-verification service.
+The model receives the submitted text only. Article metadata is excluded from training: the notebook removes `title`, `subject`, and `date` before TF-IDF fitting, so those fields are not direct model features. The system is designed for the ISOT classification setting and should be interpreted as a text-style classification study rather than a general fact-checking or source-verification service.
 
 ## System Overview
 
 The repository separates model development from runtime inference:
 
 1. `Fake.csv` and `True.csv` are loaded and assigned binary labels (`0` for fake, `1` for true).
-2. The notebook removes the final 10 rows from each source file for manual testing, concatenates the remaining records, removes `title`, `subject`, and `date`, shuffles the rows, and creates a 75/25 train/test split.
-3. A `TfidfVectorizer` is fitted on training text and transforms the held-out test text. The serialized vectorizer has a 95,396-term vocabulary.
-4. Logistic Regression, Decision Tree, Random Forest, and Gradient Boosting classifiers are trained and evaluated. The serialized GBC is the runtime model.
-5. The Flask endpoint loads both serialized artifacts, cleans submitted text, transforms it, predicts a class, and returns JSON.
+2. The notebook drops rows with missing or blank text, removes duplicate text within each source file, strips Reuters datelines and mentions, and deduplicates again. It concatenates the records, removes `title`, `subject`, and `date`, then creates a stratified 75/25 train/test split with `random_state=42`.
+3. A `TfidfVectorizer` is fitted on training text and transforms the held-out test text. The checked-in vectorizer has a 92,840-term vocabulary.
+4. Logistic Regression and Gradient Boosting classifiers are trained and evaluated. Both serialized models can be selected by the API; GBC is the default when available.
+5. The Flask endpoint loads the serialized vectorizer and available model pickles, cleans submitted text, transforms it, predicts a class, and returns JSON.
 6. The static interface sends the text to `/api/predict` and displays the label and model-provided class probability.
 
 ### Training and evaluation
@@ -22,11 +22,11 @@ The repository separates model development from runtime inference:
 ```mermaid
 flowchart TD
     A[ISOT CSVs: Fake.csv and True.csv] --> B[Assign labels: 0 fake, 1 real]
-    B --> C[Remove title, subject, and date]
-    C --> D[Clean article text]
-    D --> E[Shuffle and split 75% / 25%]
+    B --> C[Filter blank text, deduplicate, clean Reuters datelines]
+    C --> D[Remove title, subject, and date]
+    D --> E[Normalize text and stratified 75% / 25% split]
     E --> F[Fit TF-IDF on training text]
-    F --> G[Train GBC and comparison models]
+    F --> G[Train Logistic Regression and GBC]
     G --> H[Evaluate held-out test set]
     H --> I[Export model pickles and metrics.json]
 ```
@@ -49,26 +49,26 @@ flowchart TD
 
 The repository contains both ISOT CSV partitions:
 
-| Split file | Rows | Columns | Missing values |
-|---|---:|---|---:|
-| `Fake.csv` | 23,481 | `title`, `text`, `subject`, `date` | 0 |
-| `True.csv` | 21,417 | `title`, `text`, `subject`, `date` | 0 |
+| File | Raw rows | Blank `text` rows | Rows after notebook cleaning | Columns |
+|---|---:|---:|---:|---|
+| `Fake.csv` | 23,481 | 630 | 17,449 | `title`, `text`, `subject`, `date` |
+| `True.csv` | 21,417 | 1 | 21,189 | `title`, `text`, `subject`, `date` |
 
-The model does not use `title`, `subject`, or `date`. The notebook's manual-test partitions also remove only the final 10 rows from each data frame. Remaining content is shuffled before splitting; the class labels are derived entirely from the source CSV partition (`Fake.csv = 0`, `True.csv = 1`).
+The CSVs contain no null values in these columns, but the notebook also removes blank text rows. It removes duplicate `text` values separately within each source file, strips Reuters datelines and mentions, and deduplicates again before combining the data. The class labels are derived entirely from the source CSV (`Fake.csv = 0`, `True.csv = 1`). The notebook removes `title`, `subject`, and `date`, then uses a stratified random split; it does not reserve a separate manual-test partition or use a time-based split.
 
-The notebook and API apply the same text-cleaning steps: lowercase conversion, bracket and URL removal, non-word and punctuation removal, HTML-tag and newline normalization, and removal of tokens containing digits.
+The notebook and API apply the same text normalization to model input: lowercase conversion, bracket and URL removal, non-word and punctuation removal, HTML-tag and newline normalization, and removal of tokens containing digits. The notebook additionally performs the dataset-specific Reuters cleanup described above before splitting.
 
 ## Text Representation and Model
 
-`TfidfVectorizer` converts each cleaned article body into a sparse term-frequency/inverse-document-frequency matrix. Default scikit-learn vectorizer settings are used in the notebook; no n-gram range or explicit stop-word list is configured. The fitted vectorizer contains 95,396 vocabulary features.
+`TfidfVectorizer` converts each cleaned text input into a sparse term-frequency/inverse-document-frequency matrix. Default scikit-learn vectorizer settings are used in the notebook; no n-gram range or explicit stop-word list is configured. The checked-in fitted vectorizer contains 92,840 vocabulary features.
 
-The evaluated `GradientBoostingClassifier` is serialized through Joblib as `gbc_model.pkl`. When trained in the notebook, Logistic Regression is also saved as `lr_model.pkl`. The API loads the model pickles found in the repository root and defaults to GBC when available.
+The notebook serializes both the evaluated `GradientBoostingClassifier` as `gbc_model.pkl` and Logistic Regression as `lr_model.pkl` through Joblib. The API loads available model pickles from the repository root and defaults to GBC when available, otherwise LR.
 
 The API reports the selected classifier's predicted-class probability, rounded to one decimal place. This probability describes model alignment with ISOT text patterns, not factual truth.
 
 ## Evaluation
 
-The notebook reserves 25% of the prepared data for testing with `random_state=42`. Its final evaluation cell writes the active model name and `classification_report(y_test, y_pred, output_dict=True)` to `metrics.json`. `GET /api/metrics` serves that saved report for the UI's held-out ISOT test-set metrics table; prediction requests do not compute evaluation metrics.
+The notebook reserves 25% of the prepared data for a stratified test set with `random_state=42`. Its final evaluation cell writes classification reports for both models, along with model names and the default model, to `metrics.json`. `GET /api/metrics` serves the saved report for the selected model to the UI; prediction requests do not compute evaluation metrics.
 
 ## API Behavior
 
@@ -98,7 +98,7 @@ Successful response:
 }
 ```
 
-`GET /api/metrics?model=gbc` returns the saved `classification_report` for the requested model. Use `lr` to retrieve Logistic Regression metrics. Per-model reports are selected when available; a legacy single-report file is returned only for the model it identifies. The endpoint returns `404` with a JSON error if the requested model's metrics or the metrics file has not been generated.
+`GET /api/metrics?model=gbc` returns the saved `classification_report` for the requested model. Use `lr` to retrieve Logistic Regression metrics. Per-model reports are selected when available; a legacy single-report file is associated with its recorded model, or with the API's default model if the file does not identify one. The endpoint returns `404` with a JSON error if the requested model's metrics or the metrics file has not been generated.
 
 The API uses these HTTP outcomes:
 
@@ -113,13 +113,13 @@ The browser labels probabilities and held-out metrics as ISOT text-pattern class
 
 | Path | Purpose |
 |---|---|
-| `news-credibility.ipynb` | Data loading, metadata removal, preprocessing, train/test split, model comparison, artifact export, and inference examples. |
+| `news-credibility.ipynb` | Data filtering and cleaning, metadata removal, stratified train/test split, Logistic Regression and GBC comparison, artifact export, and inference examples. |
 | `Fake.csv` | ISOT fake-news partition with 23,481 rows. |
 | `True.csv` | ISOT true-news partition with 21,417 rows. |
-| `tfidf_vectorizer.pkl` | Fitted 95,396-feature TF-IDF vectorizer. |
+| `tfidf_vectorizer.pkl` | Fitted 92,840-feature TF-IDF vectorizer. |
 | `gbc_model.pkl` | Serialized Gradient Boosting classifier used as the primary model when available. |
 | `lr_model.pkl` | Optional serialized Logistic Regression classifier for model selection. |
-| `metrics.json` | Held-out test-set `classification_report` for the active evaluated model, generated by the notebook. |
+| `metrics.json` | Held-out test-set classification reports for Logistic Regression and GBC, generated by the notebook. |
 | `api/index.py` | Flask app, `/api/predict`, and `/api/metrics` endpoints. |
 | `public/index.html` | Interface with sample articles, predictions, and a dynamic held-out metrics table. |
 | `vercel.json` | Vercel Python/static build and route configuration. |
@@ -128,7 +128,7 @@ The browser labels probabilities and held-out metrics as ISOT text-pattern class
 
 ## Local Setup
 
-The project has no required API key or environment variable. It uses only the locally serialized vectorizer and classifier. It does not call an external model API, and no network fallback is implemented.
+The prediction API has no required API key or environment variable. Inference uses the locally serialized vectorizer and classifier; the API does not call an external model API or implement a network fallback.
 
 ### Windows PowerShell
 
