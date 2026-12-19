@@ -1,0 +1,16 @@
+research_v2/
+tests/
+.venv/
+.vercel/
+.pytest_cache/
+.ipynb_checkpoints/
+__pycache__/
+*.py[cod]
+.env
+.env.*
+Fake.csv
+True.csv
+news-credibility.ipynb
+news-credibility copy.ipynb
+README.md
+run_project.bat

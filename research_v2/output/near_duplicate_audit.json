@@ -1,0 +1,1366 @@
+{
+  "input_article_count": 38312,
+  "output_article_count": 38312,
+  "candidate_pair_count": 289943,
+  "verified_near_duplicate_pair_count": 120,
+  "affected_article_count": 215,
+  "duplicate_group_count": 101,
+  "singleton_group_count": 38097,
+  "mixed_label_group_count": 1,
+  "largest_group_size": 6,
+  "empty_shingle_article_count": 32,
+  "short_article_count": 32,
+  "configuration": {
+    "threshold": 0.8,
+    "shingle_size": 5,
+    "candidate_method": "exhaustive_prefix_filter",
+    "candidate_method_exhaustive": true,
+    "jaccard_verification": "exact"
+  },
+  "candidate_method_limitations": "Prefix filtering is exhaustive for qualifying Jaccard pairs under the configured threshold, but common shingles can create many candidate pairs. Empty shingle sets are excluded from candidate generation and receive singleton groups.",
+  "duplicate_groups": [
+    {
+      "duplicate_group_id": "dup_group_001489",
+      "article_ids": [
+        "fake_001489",
+        "fake_001536"
+      ],
+      "group_size": 2,
+      "labels": [
+        0
+      ],
+      "is_mixed_label": false
+    },
+    {
+      "duplicate_group_id": "dup_group_009085",
+      "article_ids": [
+        "fake_009086",
+        "fake_010237"
+      ],
+      "group_size": 2,
+      "labels": [
+        0
+      ],
+      "is_mixed_label": false
+    },
+    {
+      "duplicate_group_id": "dup_group_009106",
+      "article_ids": [
+        "fake_009107",
+        "fake_009120"
+      ],
+      "group_size": 2,
+      "labels": [
+        0
+      ],
+      "is_mixed_label": false
+    },
+    {
+      "duplicate_group_id": "dup_group_009111",
+      "article_ids": [
+        "fake_009112",
+        "fake_009226"
+      ],
+      "group_size": 2,
+      "labels": [
+        0
+      ],
+      "is_mixed_label": false
+    },
+    {
+      "duplicate_group_id": "dup_group_009176",
+      "article_ids": [
+        "fake_009179",
+        "fake_009205"
+      ],
+      "group_size": 2,
+      "labels": [
+        0
+      ],
+      "is_mixed_label": false
+    },
+    {
+      "duplicate_group_id": "dup_group_009187",
+      "article_ids": [
+        "fake_009190",
+        "fake_009281"
+      ],
+      "group_size": 2,
+      "labels": [
+        0
+      ],
+      "is_mixed_label": false
+    },
+    {
+      "duplicate_group_id": "dup_group_009192",
+      "article_ids": [
+        "fake_009195",
+        "fake_009196"
+      ],
+      "group_size": 2,
+      "labels": [
+        0
+      ],
+      "is_mixed_label": false
+    },
+    {
+      "duplicate_group_id": "dup_group_009279",
+      "article_ids": [
+        "fake_009286",
+        "fake_009300"
+      ],
+      "group_size": 2,
+      "labels": [
+        0
+      ],
+      "is_mixed_label": false
+    },
+    {
+      "duplicate_group_id": "dup_group_009401",
+      "article_ids": [
+        "fake_009410",
+        "fake_009413"
+      ],
+      "group_size": 2,
+      "labels": [
+        0
+      ],
+      "is_mixed_label": false
+    },
+    {
+      "duplicate_group_id": "dup_group_009440",
+      "article_ids": [
+        "fake_009450",
+        "fake_009452"
+      ],
+      "group_size": 2,
+      "labels": [
+        0
+      ],
+      "is_mixed_label": false
+    },
+    {
+      "duplicate_group_id": "dup_group_009442",
+      "article_ids": [
+        "fake_009453",
+        "fake_009462"
+      ],
+      "group_size": 2,
+      "labels": [
+        0
+      ],
+      "is_mixed_label": false
+    },
+    {
+      "duplicate_group_id": "dup_group_009444",
+      "article_ids": [
+        "fake_009455",
+        "fake_009541"
+      ],
+      "group_size": 2,
+      "labels": [
+        0
+      ],
+      "is_mixed_label": false
+    },
+    {
+      "duplicate_group_id": "dup_group_009518",
+      "article_ids": [
+        "fake_009530",
+        "fake_009537"
+      ],
+      "group_size": 2,
+      "labels": [
+        0
+      ],
+      "is_mixed_label": false
+    },
+    {
+      "duplicate_group_id": "dup_group_009534",
+      "article_ids": [
+        "fake_009548",
+        "fake_009551"
+      ],
+      "group_size": 2,
+      "labels": [
+        0
+      ],
+      "is_mixed_label": false
+    },
+    {
+      "duplicate_group_id": "dup_group_009645",
+      "article_ids": [
+        "fake_009660",
+        "fake_009661",
+        "fake_009672"
+      ],
+      "group_size": 3,
+      "labels": [
+        0
+      ],
+      "is_mixed_label": false
+    },
+    {
+      "duplicate_group_id": "dup_group_009651",
+      "article_ids": [
+        "fake_009667",
+        "fake_009986"
+      ],
+      "group_size": 2,
+      "labels": [
+        0
+      ],
+      "is_mixed_label": false
+    },
+    {
+      "duplicate_group_id": "dup_group_009653",
+      "article_ids": [
+        "fake_009669",
+        "fake_009670"
+      ],
+      "group_size": 2,
+      "labels": [
+        0
+      ],
+      "is_mixed_label": false
+    },
+    {
+      "duplicate_group_id": "dup_group_009714",
+      "article_ids": [
+        "fake_009732",
+        "fake_012407"
+      ],
+      "group_size": 2,
+      "labels": [
+        0
+      ],
+      "is_mixed_label": false
+    },
+    {
+      "duplicate_group_id": "dup_group_009971",
+      "article_ids": [
+        "fake_009992",
+        "fake_010261"
+      ],
+      "group_size": 2,
+      "labels": [
+        0
+      ],
+      "is_mixed_label": false
+    },
+    {
+      "duplicate_group_id": "dup_group_009978",
+      "article_ids": [
+        "fake_009999",
+        "fake_010018"
+      ],
+      "group_size": 2,
+      "labels": [
+        0
+      ],
+      "is_mixed_label": false
+    },
+    {
+      "duplicate_group_id": "dup_group_010037",
+      "article_ids": [
+        "fake_010059",
+        "fake_014919"
+      ],
+      "group_size": 2,
+      "labels": [
+        0
+      ],
+      "is_mixed_label": false
+    },
+    {
+      "duplicate_group_id": "dup_group_010053",
+      "article_ids": [
+        "fake_010075",
+        "fake_010161"
+      ],
+      "group_size": 2,
+      "labels": [
+        0
+      ],
+      "is_mixed_label": false
+    },
+    {
+      "duplicate_group_id": "dup_group_010211",
+      "article_ids": [
+        "fake_010234",
+        "fake_010335"
+      ],
+      "group_size": 2,
+      "labels": [
+        0
+      ],
+      "is_mixed_label": false
+    },
+    {
+      "duplicate_group_id": "dup_group_010215",
+      "article_ids": [
+        "fake_010239",
+        "fake_010479"
+      ],
+      "group_size": 2,
+      "labels": [
+        0
+      ],
+      "is_mixed_label": false
+    },
+    {
+      "duplicate_group_id": "dup_group_010264",
+      "article_ids": [
+        "fake_010289",
+        "fake_010412"
+      ],
+      "group_size": 2,
+      "labels": [
+        0
+      ],
+      "is_mixed_label": false
+    },
+    {
+      "duplicate_group_id": "dup_group_010268",
+      "article_ids": [
+        "fake_010293",
+        "fake_010313"
+      ],
+      "group_size": 2,
+      "labels": [
+        0
+      ],
+      "is_mixed_label": false
+    },
+    {
+      "duplicate_group_id": "dup_group_010269",
+      "article_ids": [
+        "fake_010294",
+        "fake_010626"
+      ],
+      "group_size": 2,
+      "labels": [
+        0
+      ],
+      "is_mixed_label": false
+    },
+    {
+      "duplicate_group_id": "dup_group_010321",
+      "article_ids": [
+        "fake_010348",
+        "fake_011692"
+      ],
+      "group_size": 2,
+      "labels": [
+        0
+      ],
+      "is_mixed_label": false
+    },
+    {
+      "duplicate_group_id": "dup_group_010336",
+      "article_ids": [
+        "fake_010363",
+        "fake_010364",
+        "fake_010372"
+      ],
+      "group_size": 3,
+      "labels": [
+        0
+      ],
+      "is_mixed_label": false
+    },
+    {
+      "duplicate_group_id": "dup_group_010343",
+      "article_ids": [
+        "fake_010371",
+        "fake_010393"
+      ],
+      "group_size": 2,
+      "labels": [
+        0
+      ],
+      "is_mixed_label": false
+    },
+    {
+      "duplicate_group_id": "dup_group_010429",
+      "article_ids": [
+        "fake_010460",
+        "fake_010467"
+      ],
+      "group_size": 2,
+      "labels": [
+        0
+      ],
+      "is_mixed_label": false
+    },
+    {
+      "duplicate_group_id": "dup_group_010430",
+      "article_ids": [
+        "fake_010461",
+        "fake_010509",
+        "fake_010533"
+      ],
+      "group_size": 3,
+      "labels": [
+        0
+      ],
+      "is_mixed_label": false
+    },
+    {
+      "duplicate_group_id": "dup_group_010431",
+      "article_ids": [
+        "fake_010462",
+        "fake_010466"
+      ],
+      "group_size": 2,
+      "labels": [
+        0
+      ],
+      "is_mixed_label": false
+    },
+    {
+      "duplicate_group_id": "dup_group_010465",
+      "article_ids": [
+        "fake_010499",
+        "fake_010520"
+      ],
+      "group_size": 2,
+      "labels": [
+        0
+      ],
+      "is_mixed_label": false
+    },
+    {
+      "duplicate_group_id": "dup_group_010468",
+      "article_ids": [
+        "fake_010502",
+        "fake_010506"
+      ],
+      "group_size": 2,
+      "labels": [
+        0
+      ],
+      "is_mixed_label": false
+    },
+    {
+      "duplicate_group_id": "dup_group_010519",
+      "article_ids": [
+        "fake_010557",
+        "fake_010564"
+      ],
+      "group_size": 2,
+      "labels": [
+        0
+      ],
+      "is_mixed_label": false
+    },
+    {
+      "duplicate_group_id": "dup_group_010529",
+      "article_ids": [
+        "fake_010568",
+        "fake_010573"
+      ],
+      "group_size": 2,
+      "labels": [
+        0
+      ],
+      "is_mixed_label": false
+    },
+    {
+      "duplicate_group_id": "dup_group_010546",
+      "article_ids": [
+        "fake_010586",
+        "fake_010600"
+      ],
+      "group_size": 2,
+      "labels": [
+        0
+      ],
+      "is_mixed_label": false
+    },
+    {
+      "duplicate_group_id": "dup_group_010589",
+      "article_ids": [
+        "fake_010631",
+        "fake_010633"
+      ],
+      "group_size": 2,
+      "labels": [
+        0
+      ],
+      "is_mixed_label": false
+    },
+    {
+      "duplicate_group_id": "dup_group_010614",
+      "article_ids": [
+        "fake_010657",
+        "fake_010910"
+      ],
+      "group_size": 2,
+      "labels": [
+        0
+      ],
+      "is_mixed_label": false
+    },
+    {
+      "duplicate_group_id": "dup_group_010630",
+      "article_ids": [
+        "fake_010673",
+        "fake_013101"
+      ],
+      "group_size": 2,
+      "labels": [
+        0
+      ],
+      "is_mixed_label": false
+    },
+    {
+      "duplicate_group_id": "dup_group_010633",
+      "article_ids": [
+        "fake_010676",
+        "true_003320"
+      ],
+      "group_size": 2,
+      "labels": [
+        0,
+        1
+      ],
+      "is_mixed_label": true
+    },
+    {
+      "duplicate_group_id": "dup_group_010634",
+      "article_ids": [
+        "fake_010677",
+        "fake_010679"
+      ],
+      "group_size": 2,
+      "labels": [
+        0
+      ],
+      "is_mixed_label": false
+    },
+    {
+      "duplicate_group_id": "dup_group_010687",
+      "article_ids": [
+        "fake_010731",
+        "fake_014806"
+      ],
+      "group_size": 2,
+      "labels": [
+        0
+      ],
+      "is_mixed_label": false
+    },
+    {
+      "duplicate_group_id": "dup_group_010834",
+      "article_ids": [
+        "fake_010878",
+        "fake_012374"
+      ],
+      "group_size": 2,
+      "labels": [
+        0
+      ],
+      "is_mixed_label": false
+    },
+    {
+      "duplicate_group_id": "dup_group_010875",
+      "article_ids": [
+        "fake_010920",
+        "fake_010921"
+      ],
+      "group_size": 2,
+      "labels": [
+        0
+      ],
+      "is_mixed_label": false
+    },
+    {
+      "duplicate_group_id": "dup_group_010881",
+      "article_ids": [
+        "fake_010929",
+        "fake_010931"
+      ],
+      "group_size": 2,
+      "labels": [
+        0
+      ],
+      "is_mixed_label": false
+    },
+    {
+      "duplicate_group_id": "dup_group_010903",
+      "article_ids": [
+        "fake_010952",
+        "fake_010953"
+      ],
+      "group_size": 2,
+      "labels": [
+        0
+      ],
+      "is_mixed_label": false
+    },
+    {
+      "duplicate_group_id": "dup_group_010928",
+      "article_ids": [
+        "fake_010978",
+        "fake_010979"
+      ],
+      "group_size": 2,
+      "labels": [
+        0
+      ],
+      "is_mixed_label": false
+    },
+    {
+      "duplicate_group_id": "dup_group_010933",
+      "article_ids": [
+        "fake_010984",
+        "fake_010996"
+      ],
+      "group_size": 2,
+      "labels": [
+        0
+      ],
+      "is_mixed_label": false
+    },
+    {
+      "duplicate_group_id": "dup_group_010983",
+      "article_ids": [
+        "fake_011035",
+        "fake_011044"
+      ],
+      "group_size": 2,
+      "labels": [
+        0
+      ],
+      "is_mixed_label": false
+    },
+    {
+      "duplicate_group_id": "dup_group_010990",
+      "article_ids": [
+        "fake_011043",
+        "fake_011103"
+      ],
+      "group_size": 2,
+      "labels": [
+        0
+      ],
+      "is_mixed_label": false
+    },
+    {
+      "duplicate_group_id": "dup_group_010994",
+      "article_ids": [
+        "fake_011048",
+        "fake_011056"
+      ],
+      "group_size": 2,
+      "labels": [
+        0
+      ],
+      "is_mixed_label": false
+    },
+    {
+      "duplicate_group_id": "dup_group_010996",
+      "article_ids": [
+        "fake_011050",
+        "fake_014787"
+      ],
+      "group_size": 2,
+      "labels": [
+        0
+      ],
+      "is_mixed_label": false
+    },
+    {
+      "duplicate_group_id": "dup_group_010998",
+      "article_ids": [
+        "fake_011052",
+        "fake_011071"
+      ],
+      "group_size": 2,
+      "labels": [
+        0
+      ],
+      "is_mixed_label": false
+    },
+    {
+      "duplicate_group_id": "dup_group_011003",
+      "article_ids": [
+        "fake_011058",
+        "fake_011072",
+        "fake_015318"
+      ],
+      "group_size": 3,
+      "labels": [
+        0
+      ],
+      "is_mixed_label": false
+    },
+    {
+      "duplicate_group_id": "dup_group_011010",
+      "article_ids": [
+        "fake_011065",
+        "fake_011208"
+      ],
+      "group_size": 2,
+      "labels": [
+        0
+      ],
+      "is_mixed_label": false
+    },
+    {
+      "duplicate_group_id": "dup_group_011011",
+      "article_ids": [
+        "fake_011066",
+        "fake_011068"
+      ],
+      "group_size": 2,
+      "labels": [
+        0
+      ],
+      "is_mixed_label": false
+    },
+    {
+      "duplicate_group_id": "dup_group_011020",
+      "article_ids": [
+        "fake_011078",
+        "fake_011085"
+      ],
+      "group_size": 2,
+      "labels": [
+        0
+      ],
+      "is_mixed_label": false
+    },
+    {
+      "duplicate_group_id": "dup_group_011021",
+      "article_ids": [
+        "fake_011079",
+        "fake_011198"
+      ],
+      "group_size": 2,
+      "labels": [
+        0
+      ],
+      "is_mixed_label": false
+    },
+    {
+      "duplicate_group_id": "dup_group_011024",
+      "article_ids": [
+        "fake_011082",
+        "fake_011088"
+      ],
+      "group_size": 2,
+      "labels": [
+        0
+      ],
+      "is_mixed_label": false
+    },
+    {
+      "duplicate_group_id": "dup_group_011073",
+      "article_ids": [
+        "fake_011134",
+        "fake_011343"
+      ],
+      "group_size": 2,
+      "labels": [
+        0
+      ],
+      "is_mixed_label": false
+    },
+    {
+      "duplicate_group_id": "dup_group_011119",
+      "article_ids": [
+        "fake_011181",
+        "fake_011187"
+      ],
+      "group_size": 2,
+      "labels": [
+        0
+      ],
+      "is_mixed_label": false
+    },
+    {
+      "duplicate_group_id": "dup_group_011135",
+      "article_ids": [
+        "fake_011200",
+        "fake_011206"
+      ],
+      "group_size": 2,
+      "labels": [
+        0
+      ],
+      "is_mixed_label": false
+    },
+    {
+      "duplicate_group_id": "dup_group_011731",
+      "article_ids": [
+        "fake_011983",
+        "fake_012076"
+      ],
+      "group_size": 2,
+      "labels": [
+        0
+      ],
+      "is_mixed_label": false
+    },
+    {
+      "duplicate_group_id": "dup_group_014065",
+      "article_ids": [
+        "fake_014569",
+        "fake_015225"
+      ],
+      "group_size": 2,
+      "labels": [
+        0
+      ],
+      "is_mixed_label": false
+    },
+    {
+      "duplicate_group_id": "dup_group_015272",
+      "article_ids": [
+        "fake_015813",
+        "fake_015816"
+      ],
+      "group_size": 2,
+      "labels": [
+        0
+      ],
+      "is_mixed_label": false
+    },
+    {
+      "duplicate_group_id": "dup_group_015387",
+      "article_ids": [
+        "fake_016138",
+        "fake_017147"
+      ],
+      "group_size": 2,
+      "labels": [
+        0
+      ],
+      "is_mixed_label": false
+    },
+    {
+      "duplicate_group_id": "dup_group_017065",
+      "article_ids": [
+        "fake_022449",
+        "fake_022452"
+      ],
+      "group_size": 2,
+      "labels": [
+        0
+      ],
+      "is_mixed_label": false
+    },
+    {
+      "duplicate_group_id": "dup_group_017744",
+      "article_ids": [
+        "true_000428",
+        "true_000467"
+      ],
+      "group_size": 2,
+      "labels": [
+        1
+      ],
+      "is_mixed_label": false
+    },
+    {
+      "duplicate_group_id": "dup_group_017985",
+      "article_ids": [
+        "true_000671",
+        "true_015020"
+      ],
+      "group_size": 2,
+      "labels": [
+        1
+      ],
+      "is_mixed_label": false
+    },
+    {
+      "duplicate_group_id": "dup_group_018986",
+      "article_ids": [
+        "true_001680",
+        "true_019703"
+      ],
+      "group_size": 2,
+      "labels": [
+        1
+      ],
+      "is_mixed_label": false
+    },
+    {
+      "duplicate_group_id": "dup_group_020487",
+      "article_ids": [
+        "true_003186",
+        "true_003306"
+      ],
+      "group_size": 2,
+      "labels": [
+        1
+      ],
+      "is_mixed_label": false
+    },
+    {
+      "duplicate_group_id": "dup_group_021698",
+      "article_ids": [
+        "true_004411",
+        "true_004473"
+      ],
+      "group_size": 2,
+      "labels": [
+        1
+      ],
+      "is_mixed_label": false
+    },
+    {
+      "duplicate_group_id": "dup_group_022268",
+      "article_ids": [
+        "true_004993",
+        "true_005006"
+      ],
+      "group_size": 2,
+      "labels": [
+        1
+      ],
+      "is_mixed_label": false
+    },
+    {
+      "duplicate_group_id": "dup_group_023482",
+      "article_ids": [
+        "true_006211",
+        "true_006221",
+        "true_006395"
+      ],
+      "group_size": 3,
+      "labels": [
+        1
+      ],
+      "is_mixed_label": false
+    },
+    {
+      "duplicate_group_id": "dup_group_023885",
+      "article_ids": [
+        "true_006616",
+        "true_006638"
+      ],
+      "group_size": 2,
+      "labels": [
+        1
+      ],
+      "is_mixed_label": false
+    },
+    {
+      "duplicate_group_id": "dup_group_023897",
+      "article_ids": [
+        "true_006628",
+        "true_006635",
+        "true_006655",
+        "true_006684"
+      ],
+      "group_size": 4,
+      "labels": [
+        1
+      ],
+      "is_mixed_label": false
+    },
+    {
+      "duplicate_group_id": "dup_group_023922",
+      "article_ids": [
+        "true_006656",
+        "true_006687",
+        "true_006706",
+        "true_006740",
+        "true_006756",
+        "true_006809"
+      ],
+      "group_size": 6,
+      "labels": [
+        1
+      ],
+      "is_mixed_label": false
+    },
+    {
+      "duplicate_group_id": "dup_group_024021",
+      "article_ids": [
+        "true_006760",
+        "true_006808"
+      ],
+      "group_size": 2,
+      "labels": [
+        1
+      ],
+      "is_mixed_label": false
+    },
+    {
+      "duplicate_group_id": "dup_group_024157",
+      "article_ids": [
+        "true_006900",
+        "true_006961"
+      ],
+      "group_size": 2,
+      "labels": [
+        1
+      ],
+      "is_mixed_label": false
+    },
+    {
+      "duplicate_group_id": "dup_group_024255",
+      "article_ids": [
+        "true_007000",
+        "true_007009"
+      ],
+      "group_size": 2,
+      "labels": [
+        1
+      ],
+      "is_mixed_label": false
+    },
+    {
+      "duplicate_group_id": "dup_group_024317",
+      "article_ids": [
+        "true_007063",
+        "true_007082"
+      ],
+      "group_size": 2,
+      "labels": [
+        1
+      ],
+      "is_mixed_label": false
+    },
+    {
+      "duplicate_group_id": "dup_group_024737",
+      "article_ids": [
+        "true_007486",
+        "true_007543"
+      ],
+      "group_size": 2,
+      "labels": [
+        1
+      ],
+      "is_mixed_label": false
+    },
+    {
+      "duplicate_group_id": "dup_group_025160",
+      "article_ids": [
+        "true_007912",
+        "true_007997"
+      ],
+      "group_size": 2,
+      "labels": [
+        1
+      ],
+      "is_mixed_label": false
+    },
+    {
+      "duplicate_group_id": "dup_group_025161",
+      "article_ids": [
+        "true_007913",
+        "true_007998"
+      ],
+      "group_size": 2,
+      "labels": [
+        1
+      ],
+      "is_mixed_label": false
+    },
+    {
+      "duplicate_group_id": "dup_group_025728",
+      "article_ids": [
+        "true_008483",
+        "true_008507"
+      ],
+      "group_size": 2,
+      "labels": [
+        1
+      ],
+      "is_mixed_label": false
+    },
+    {
+      "duplicate_group_id": "dup_group_027132",
+      "article_ids": [
+        "true_009892",
+        "true_009904"
+      ],
+      "group_size": 2,
+      "labels": [
+        1
+      ],
+      "is_mixed_label": false
+    },
+    {
+      "duplicate_group_id": "dup_group_027134",
+      "article_ids": [
+        "true_009894",
+        "true_009903"
+      ],
+      "group_size": 2,
+      "labels": [
+        1
+      ],
+      "is_mixed_label": false
+    },
+    {
+      "duplicate_group_id": "dup_group_027717",
+      "article_ids": [
+        "true_010480",
+        "true_010560",
+        "true_010671"
+      ],
+      "group_size": 3,
+      "labels": [
+        1
+      ],
+      "is_mixed_label": false
+    },
+    {
+      "duplicate_group_id": "dup_group_028150",
+      "article_ids": [
+        "true_010918",
+        "true_010935",
+        "true_010961"
+      ],
+      "group_size": 3,
+      "labels": [
+        1
+      ],
+      "is_mixed_label": false
+    },
+    {
+      "duplicate_group_id": "dup_group_029128",
+      "article_ids": [
+        "true_012014",
+        "true_012109"
+      ],
+      "group_size": 2,
+      "labels": [
+        1
+      ],
+      "is_mixed_label": false
+    },
+    {
+      "duplicate_group_id": "dup_group_029238",
+      "article_ids": [
+        "true_012127",
+        "true_012470"
+      ],
+      "group_size": 2,
+      "labels": [
+        1
+      ],
+      "is_mixed_label": false
+    },
+    {
+      "duplicate_group_id": "dup_group_029239",
+      "article_ids": [
+        "true_012128",
+        "true_012490"
+      ],
+      "group_size": 2,
+      "labels": [
+        1
+      ],
+      "is_mixed_label": false
+    },
+    {
+      "duplicate_group_id": "dup_group_029240",
+      "article_ids": [
+        "true_012129",
+        "true_012487"
+      ],
+      "group_size": 2,
+      "labels": [
+        1
+      ],
+      "is_mixed_label": false
+    },
+    {
+      "duplicate_group_id": "dup_group_029406",
+      "article_ids": [
+        "true_012296",
+        "true_014965"
+      ],
+      "group_size": 2,
+      "labels": [
+        1
+      ],
+      "is_mixed_label": false
+    },
+    {
+      "duplicate_group_id": "dup_group_033310",
+      "article_ids": [
+        "true_016327",
+        "true_016328"
+      ],
+      "group_size": 2,
+      "labels": [
+        1
+      ],
+      "is_mixed_label": false
+    },
+    {
+      "duplicate_group_id": "dup_group_033893",
+      "article_ids": [
+        "true_016933",
+        "true_017017"
+      ],
+      "group_size": 2,
+      "labels": [
+        1
+      ],
+      "is_mixed_label": false
+    },
+    {
+      "duplicate_group_id": "dup_group_034375",
+      "article_ids": [
+        "true_017434",
+        "true_017462"
+      ],
+      "group_size": 2,
+      "labels": [
+        1
+      ],
+      "is_mixed_label": false
+    },
+    {
+      "duplicate_group_id": "dup_group_036195",
+      "article_ids": [
+        "true_019345",
+        "true_020115"
+      ],
+      "group_size": 2,
+      "labels": [
+        1
+      ],
+      "is_mixed_label": false
+    },
+    {
+      "duplicate_group_id": "dup_group_037354",
+      "article_ids": [
+        "true_020550",
+        "true_020647"
+      ],
+      "group_size": 2,
+      "labels": [
+        1
+      ],
+      "is_mixed_label": false
+    }
+  ],
+  "mixed_label_group_ids": [
+    "dup_group_010633"
+  ],
+  "verified_pair_sample": [
+    {
+      "article_id_a": "true_000428",
+      "article_id_b": "true_000467",
+      "label_a": 1,
+      "label_b": 1,
+      "jaccard_similarity": 0.9984802431610942,
+      "text_preview_a": "washington some key u s senators still had concerns about the republican tax bill in the senate as a procedural motion to formally open debate on the measure was approved on wednesday here is a list of republicans pivotal to the bill s fate",
+      "text_preview_b": "some key u s senators still had concerns about the republican tax bill in the senate as a procedural motion to formally open debate on the measure was approved on wednesday here is a list of republicans pivotal to the bill s fate the modera"
+    },
+    {
+      "article_id_a": "true_001680",
+      "article_id_b": "true_019703",
+      "label_a": 1,
+      "label_b": 1,
+      "jaccard_similarity": 0.9856770833333334,
+      "text_preview_a": "the united states britain and other countries opposed to syrian president bashar al assad will not support the reconstruction of the country until there is a political transition away from assad british foreign secretary boris johnson said ",
+      "text_preview_b": "the united states britain and other countries opposed to syrian president bashar al assad will not support the reconstruction of the country until there is a political transition away from assad british foreign secretary boris johnson said "
+    },
+    {
+      "article_id_a": "true_006211",
+      "article_id_b": "true_006221",
+      "label_a": 1,
+      "label_b": 1,
+      "jaccard_similarity": 0.9790922998470168,
+      "text_preview_a": "u s president elect donald trump formally named former georgia governor sonny perdue as his nominee for secretary of agriculture on thursday officially completing the selection of his cabinet his transition team said in a statement here is ",
+      "text_preview_b": "u s president elect donald trump will name former georgia governor sonny perdue as his nominee for secretary of agriculture on thursday a senior transition official said on wednesday here is a list of republican trump s selections for top j"
+    },
+    {
+      "article_id_a": "fake_010462",
+      "article_id_b": "fake_010466",
+      "label_a": 0,
+      "label_b": 0,
+      "jaccard_similarity": 0.978448275862069,
+      "text_preview_a": "an nypd officer was assassinated early wednesday by an ex con who marched up to her nypd vehicle and pumped a bullet into the helpless cop s head authorities said officer miosotis familia was mortally wounded by the a m gunshot on a bronx s",
+      "text_preview_b": "an nypd officer was assassinated early wednesday by an ex con who marched up to her nypd vehicle and pumped a bullet into the helpless cop s head authorities said officer miosotis familia was mortally wounded by the a m gunshot on a bronx s"
+    },
+    {
+      "article_id_a": "true_012128",
+      "article_id_b": "true_012490",
+      "label_a": 1,
+      "label_b": 1,
+      "jaccard_similarity": 0.9770114942528736,
+      "text_preview_a": "south africa s ruling african national congress elects a new party leader to succeed president jacob zuma at a conference starting on saturday the winner will be favorite to become president of the country after a national election below ar",
+      "text_preview_b": "south africa s ruling african national congress elects a new party leader to succeed president jacob zuma at a conference starting on saturday the winner will be favorite to become president of the country after a national election below ar"
+    },
+    {
+      "article_id_a": "fake_001489",
+      "article_id_b": "fake_001536",
+      "label_a": 0,
+      "label_b": 0,
+      "jaccard_similarity": 0.9766949152542372,
+      "text_preview_a": "siding with trump s attorney general jeff sessions and trump s spokesperson mcconnell told america from the floor of the senate that he sees no reason to assign an independent special prosecutor or create a bipartisan committee to get to th",
+      "text_preview_b": "siding with trump s attorney general jeff sessions and trump s spokesperson mcconnell told america from the floor of the senate that he sees no reason to assign an independent special prosecutor or create a bipartisan committee to get to th"
+    },
+    {
+      "article_id_a": "fake_011050",
+      "article_id_b": "fake_014787",
+      "label_a": 0,
+      "label_b": 0,
+      "jaccard_similarity": 0.9765567765567765,
+      "text_preview_a": "lou dobbs rips on speaker paul ryan because he s a do nothing leader as dobbs says there s no mystery why paul ryan has a history of poor leadership remember this funding for sanctuary cities benefits for illegal aliens fully funded refugee",
+      "text_preview_b": "funding for sanctuary cities benefits for illegal aliens fully funded refugee programs quadruples number of work visas for foreigners release of criminal aliens tax credits for illegal aliens locking in huge spending increases making americ"
+    },
+    {
+      "article_id_a": "fake_011181",
+      "article_id_b": "fake_011187",
+      "label_a": 0,
+      "label_b": 0,
+      "jaccard_similarity": 0.974910394265233,
+      "text_preview_a": "have these two been watching the news the russian president has immediately sent his admiral grigorovich frigate armed with cruise missiles and a self defence system from the black sea to dock in syria later it will pass through the east me",
+      "text_preview_b": "the russian president has immediately sent his admiral grigorovich frigate armed with cruise missiles and a self defence system from the black sea to dock in syria later it will pass through the east mediterranean waters where the uss ross "
+    },
+    {
+      "article_id_a": "fake_011078",
+      "article_id_b": "fake_011085",
+      "label_a": 0,
+      "label_b": 0,
+      "jaccard_similarity": 0.9727722772277227,
+      "text_preview_a": "judge jeanine lets it rip she s concerned with the silencing of conservative voices in america california mayor is part of antifa americans were stunned when they were told the police officers were allegedly told to stand down and allow vio",
+      "text_preview_b": "americans were stunned when they were told the police officers were allegedly told to stand down and allow violent antifa and democrat rioters to attack students who came to hear schedule speaker and gay conservative milo yiannopolous at be"
+    },
+    {
+      "article_id_a": "fake_010293",
+      "article_id_b": "fake_010313",
+      "label_a": 0,
+      "label_b": 0,
+      "jaccard_similarity": 0.9686242960579243,
+      "text_preview_a": "lt col tony shaffer opened a can of worms tonight when he said that the awan brothers sent sensitive intel to the muslim brotherhood as if this case couldn t get more bizarre previous update on this bizarre case dem rep debbie wasserman sch",
+      "text_preview_b": "dem rep debbie wasserman schultz pakistani it staffer imran awan was arrested at dulles airport while trying to flee the united states get the back story from maria bartiromo how is it possible that brothers are hired muslim brothers just s"
+    }
+  ],
+  "runtime_seconds": 44.44119939999655,
+  "input_dataset": {
+    "path": "cleaned_dataset.csv",
+    "sha256": "6de9e7dbc70a5407dd5797d0704f327b0c1a8531e121e3ce154c44183e9219c4",
+    "rows": 38312
+  },
+  "output_datasets": {
+    "grouped_dataset": {
+      "path": "grouped_dataset.csv",
+      "sha256": "17e827e39ac5d62cebc4f8c4847af4085d0e82e386671152b76f20bc0ddf8444",
+      "rows": 38312
+    },
+    "verified_pairs": {
+      "path": "near_duplicate_pairs.csv",
+      "sha256": "a31153e19802007e1e6629d80ce1ca20214aafda27ed457aa683f105d6f6ab7b",
+      "rows": 120
+    }
+  },
+  "class_distribution": {
+    "0": 17390,
+    "1": 20922
+  }
+}

@@ -1,0 +1,219 @@
+{
+  "split_parameters": {
+    "random_seed": 42,
+    "train_ratio": 0.7,
+    "validation_ratio": 0.15,
+    "test_ratio": 0.15,
+    "algorithm": "deterministic_greedy_group_stratification",
+    "group_assignment": "complete duplicate_group_id"
+  },
+  "quarantine": {
+    "mixed_label_group_ids": [
+      "dup_group_010633"
+    ],
+    "mixed_label_group_count": 1,
+    "quarantined_article_count": 2,
+    "quarantined_class_distribution": {
+      "0": 1,
+      "1": 1
+    },
+    "mixed_label_group_details": [
+      {
+        "duplicate_group_id": "dup_group_010633",
+        "article_count": 2,
+        "labels": [
+          0,
+          1
+        ],
+        "articles": [
+          {
+            "article_id": "fake_010676",
+            "label": 0,
+            "source_dataset": "Fake.csv",
+            "source_row": 10676,
+            "title": "JAMES COMEY’S Bombshell Pre-Testimony Statement",
+            "text_excerpt": "read former fbi director james comey s full statement below statement for the record senate select committee on intelligence james b comey june burr ranking member warner members of the committee thank you for inviting me to appear before you today i was asked to testify today to describe for you my interactions with president elect and president trump on subjects that i understand are of interest"
+          },
+          {
+            "article_id": "true_003320",
+            "label": 1,
+            "source_dataset": "True.csv",
+            "source_row": 3320,
+            "title": "Text: Ex-FBI Director Comey's prepared testimony to Senate panel",
+            "text_excerpt": "following is the full text of former fbi director james comey s testimony as prepared for delivery to the u s senate intelligence committee comey is scheduled to testify at a m gmt on thursday as part of the committee s investigation into u s intelligence agency allegations that russia tried to interfere with the presidential election and potential collusion by president donald trump s campaign ru"
+          }
+        ],
+        "verified_pair": {
+          "article_id_a": "fake_010676",
+          "article_id_b": "true_003320",
+          "label_a": 0,
+          "label_b": 1,
+          "jaccard_similarity": 0.9474169741697416
+        }
+      }
+    ]
+  },
+  "primary_experiment": {
+    "article_count": 38310,
+    "class_distribution": {
+      "0": 17389,
+      "1": 20921
+    }
+  },
+  "partition_sizes": {
+    "train": 26817,
+    "validation": 5746,
+    "test": 5747
+  },
+  "partition_ratios": {
+    "train": 0.7,
+    "validation": 0.14998694857739495,
+    "test": 0.15001305142260507
+  },
+  "partition_class_distributions": {
+    "train": {
+      "0": 12172,
+      "1": 14645
+    },
+    "validation": {
+      "0": 2608,
+      "1": 3138
+    },
+    "test": {
+      "0": 2609,
+      "1": 3138
+    }
+  },
+  "partition_group_counts": {
+    "train": 26738,
+    "validation": 5729,
+    "test": 5730
+  },
+  "isolation_checks": {
+    "article_overlap": {
+      "train-validation": 0,
+      "train-test": 0,
+      "validation-test": 0
+    },
+    "duplicate_group_overlap": {
+      "train-validation": 0,
+      "train-test": 0,
+      "validation-test": 0
+    },
+    "exact_normalized_text_overlap": {
+      "train-validation": 0,
+      "train-test": 0,
+      "validation-test": 0
+    },
+    "verified_pair_crossings": [],
+    "verified_pair_group_mismatches": [],
+    "article_conservation": true,
+    "label_presence": {
+      "train": [
+        0,
+        1
+      ],
+      "validation": [
+        0,
+        1
+      ],
+      "test": [
+        0,
+        1
+      ]
+    }
+  },
+  "feature_policy": {
+    "predictive_feature_columns": [
+      "normalized_text"
+    ],
+    "excluded_columns": [
+      "article_id",
+      "duplicate_group_id",
+      "duplicate_group_size",
+      "is_mixed_label_group",
+      "source_dataset",
+      "source_row",
+      "title",
+      "original_text",
+      "subject",
+      "date",
+      "label"
+    ]
+  },
+  "reported_hash_verification": {
+    "cleaned_dataset": "6de9e7dbc70a5407dd5797d0704f327b0c1a8531e121e3ce154c44183e9219c4",
+    "grouped_dataset": "17e827e39ac5d62cebc4f8c4847af4085d0e82e386671152b76f20bc0ddf8444",
+    "near_duplicate_pairs": "a31153e19802007e1e6629d80ce1ca20214aafda27ed457aa683f105d6f6ab7b"
+  },
+  "prefix_candidate_validation": {
+    "status": "passed",
+    "threshold": 0.8,
+    "article_count": 6,
+    "candidate_pair_count": 3,
+    "exhaustive_qualifying_pair_count": 1,
+    "missing_qualifying_pairs": [],
+    "extra_candidates": [
+      [
+        "a",
+        "c"
+      ],
+      [
+        "b",
+        "c"
+      ]
+    ],
+    "candidate_pairs": [
+      [
+        "a",
+        "b"
+      ],
+      [
+        "a",
+        "c"
+      ],
+      [
+        "b",
+        "c"
+      ]
+    ]
+  },
+  "input_datasets": {
+    "grouped_dataset": {
+      "path": "grouped_dataset.csv",
+      "sha256": "17e827e39ac5d62cebc4f8c4847af4085d0e82e386671152b76f20bc0ddf8444",
+      "rows": 38312
+    },
+    "near_duplicate_pairs": {
+      "path": "near_duplicate_pairs.csv",
+      "sha256": "a31153e19802007e1e6629d80ce1ca20214aafda27ed457aa683f105d6f6ab7b"
+    }
+  },
+  "output_datasets": {
+    "train": {
+      "path": "train.csv",
+      "sha256": "d0fbe67f75cb2370878baead7b64c2157cdd8a2d44ebb45fca210a8d7be710d3",
+      "rows": 26817
+    },
+    "validation": {
+      "path": "validation.csv",
+      "sha256": "94f707ef22497dc8b39f6bae8d704ae57f4ea06c01af37cdf1c8f12d0b1b894d",
+      "rows": 5746
+    },
+    "test": {
+      "path": "test.csv",
+      "sha256": "87ce7f84939212a8fee837f2f4547bb5b7f28c5df57b3dd85abf9463ed3d8149",
+      "rows": 5747
+    },
+    "quarantine": {
+      "path": "quarantined_mixed_label.csv",
+      "sha256": "b07b537d0f672186aa81ccd8ce59f2a2c7fb8b65bbdd0ae6127e32b3975afb3f",
+      "rows": 2
+    },
+    "manifest": {
+      "path": "split_manifest.csv",
+      "sha256": "fb0c08b9480588bf702a98c9778e573ee06a4e7b8dee8c789d022a6c431aadcc",
+      "rows": 38312
+    }
+  }
+}

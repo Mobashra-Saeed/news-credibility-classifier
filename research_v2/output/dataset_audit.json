@@ -1,0 +1,134 @@
+{
+  "schema_version": 1,
+  "source_datasets": {
+    "Fake.csv": {
+      "sha256": "bebf8bcfe95678bf2c732bf413a2ce5f621af0102c82bf08083b2e5d3c693d0c",
+      "raw_rows": 23481,
+      "label": 0
+    },
+    "True.csv": {
+      "sha256": "ba0844414a65dc6ae7402b8eee5306da24b6b56488d6767135af466c7dcb2775",
+      "raw_rows": 21417,
+      "label": 1
+    }
+  },
+  "output_dataset": {
+    "path": "cleaned_dataset.csv",
+    "sha256": "6de9e7dbc70a5407dd5797d0704f327b0c1a8531e121e3ce154c44183e9219c4",
+    "rows": 38312
+  },
+  "feature_schema": {
+    "predictive_feature_columns": [
+      "normalized_text"
+    ],
+    "excluded_predictive_columns": [
+      "article_id",
+      "source_dataset",
+      "source_row",
+      "title",
+      "original_text",
+      "subject",
+      "date",
+      "label"
+    ],
+    "audit_metadata_columns": [
+      "article_id",
+      "source_dataset",
+      "source_row",
+      "title",
+      "original_text",
+      "subject",
+      "date",
+      "label"
+    ]
+  },
+  "operations": [
+    {
+      "name": "load_original_datasets",
+      "before": 44898,
+      "after": 44898,
+      "removed": 0,
+      "details": {
+        "Fake.csv": 23481,
+        "True.csv": 21417
+      }
+    },
+    {
+      "name": "remove_null_text",
+      "before": 44898,
+      "after": 44898,
+      "removed": 0
+    },
+    {
+      "name": "remove_blank_text",
+      "before": 44898,
+      "after": 44267,
+      "removed": 631
+    },
+    {
+      "name": "remove_urls_and_html_before_punctuation",
+      "before": 44267,
+      "after": 44267,
+      "removed": 0,
+      "changed": 3475
+    },
+    {
+      "name": "remove_reuters_datelines",
+      "before": 44267,
+      "after": 44267,
+      "removed": 0,
+      "changed": 21096
+    },
+    {
+      "name": "remove_explicit_reuters_identifiers",
+      "before": 44267,
+      "after": 44267,
+      "removed": 0,
+      "changed": 5352
+    },
+    {
+      "name": "final_text_normalization",
+      "before": 44267,
+      "after": 44267,
+      "removed": 0,
+      "changed": 44267
+    },
+    {
+      "name": "remove_empty_after_preprocessing",
+      "before": 44267,
+      "after": 44181,
+      "removed": 86
+    },
+    {
+      "name": "detect_exact_normalized_duplicates",
+      "before": 44181,
+      "after": 38312,
+      "removed": 5869,
+      "details": {
+        "duplicate_group_count": 5370,
+        "same_label_duplicate_groups": 5370,
+        "same_label_duplicate_rows_removed": 5869,
+        "conflicting_label_groups": 0,
+        "conflicting_label_rows_removed": 0
+      }
+    }
+  ],
+  "duplicate_detection": {
+    "exact_normalized_duplicate_groups": 5370,
+    "same_label_duplicate_groups": 5370,
+    "same_label_duplicate_rows_removed": 5869,
+    "conflicting_label_groups": 0,
+    "conflicting_label_rows_removed": 0,
+    "conflicting_label_group_details": []
+  },
+  "class_distribution": {
+    "0": 17390,
+    "1": 20922
+  },
+  "remaining_article_count": 38312,
+  "article_id": {
+    "scheme": "fake_NNNNNN / true_NNNNNN",
+    "unique": true,
+    "count": 38312
+  }
+}
