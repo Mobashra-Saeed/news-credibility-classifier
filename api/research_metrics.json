@@ -1,0 +1,38 @@
+{
+  "model": "research_svc",
+  "active_model": "Research LinearSVC (experimental)",
+  "classification_report": {
+    "0": {
+      "precision": 0.9895510835913313,
+      "recall": 0.9800689919509391,
+      "f1-score": 0.984787213556711,
+      "support": 2609
+    },
+    "1": {
+      "precision": 0.9835599114764464,
+      "recall": 0.9913957934990439,
+      "f1-score": 0.9874623075702269,
+      "support": 3138
+    },
+    "accuracy": 0.9862536975813468,
+    "macro avg": {
+      "precision": 0.9865554975338888,
+      "recall": 0.9857323927254915,
+      "f1-score": 0.9861247605634689,
+      "support": 5747
+    },
+    "weighted avg": {
+      "precision": 0.9862825628735637,
+      "recall": 0.9862536975813468,
+      "f1-score": 0.9862478791238612,
+      "support": 5747
+    }
+  },
+  "external_evaluation": {
+    "dataset": "FA-KES",
+    "accuracy": 0.5252918287937743,
+    "balanced_accuracy": 0.49971295033027596,
+    "macro_f1": 0.40471107435784925,
+    "weighted_f1": 0.4210433379269803
+  }
+}

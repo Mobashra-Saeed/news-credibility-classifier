@@ -1,0 +1,310 @@
+{
+  "selection_rule": "highest validation macro_f1; ties by higher weighted_f1, then lower training duration, then experiment_id",
+  "selected_experiment_id": "linear_svc_unigram",
+  "results": [
+    {
+      "experiment_id": "dummy_majority",
+      "model_name": "DummyClassifier",
+      "accuracy": 0.546119039331709,
+      "precision": {
+        "0": 0.0,
+        "1": 0.546119039331709
+      },
+      "recall": {
+        "0": 0.0,
+        "1": 1.0
+      },
+      "f1": {
+        "0": 0.0,
+        "1": 0.7064385411976587
+      },
+      "support": {
+        "0": 2608,
+        "1": 3138
+      },
+      "macro_f1": 0.35321927059882935,
+      "weighted_f1": 0.3857995374657593,
+      "confusion_matrix": {
+        "labels": [
+          0,
+          1
+        ],
+        "matrix": [
+          [
+            0,
+            2608
+          ],
+          [
+            0,
+            3138
+          ]
+        ]
+      },
+      "training_seconds": 0.031573899992508814,
+      "inference_seconds": 0.0010026000090874732,
+      "vocabulary_size": 0,
+      "model_parameters": {
+        "constant": null,
+        "random_state": 42,
+        "strategy": "most_frequent"
+      },
+      "tfidf_parameters": null
+    },
+    {
+      "experiment_id": "lr_unigram",
+      "model_name": "LogisticRegression",
+      "accuracy": 0.9799860772711452,
+      "precision": {
+        "0": 0.9855862874951306,
+        "1": 0.9754639823843976
+      },
+      "recall": {
+        "0": 0.9700920245398773,
+        "1": 0.9882090503505417
+      },
+      "f1": {
+        "0": 0.9777777777777777,
+        "1": 0.981795155928447
+      },
+      "support": {
+        "0": 2608,
+        "1": 3138
+      },
+      "macro_f1": 0.9797864668531124,
+      "weighted_f1": 0.9799717444740534,
+      "confusion_matrix": {
+        "labels": [
+          0,
+          1
+        ],
+        "matrix": [
+          [
+            2530,
+            78
+          ],
+          [
+            37,
+            3101
+          ]
+        ]
+      },
+      "training_seconds": 11.74543119998998,
+      "inference_seconds": 2.0704512000083923,
+      "vocabulary_size": 89358,
+      "model_parameters": {
+        "C": 1.0,
+        "class_weight": null,
+        "dual": false,
+        "fit_intercept": true,
+        "intercept_scaling": 1,
+        "l1_ratio": 0.0,
+        "max_iter": 1000,
+        "n_jobs": null,
+        "penalty": "deprecated",
+        "random_state": 42,
+        "solver": "lbfgs",
+        "tol": 0.0001,
+        "verbose": 0,
+        "warm_start": false
+      },
+      "tfidf_parameters": {
+        "analyzer": "word",
+        "binary": false,
+        "decode_error": "strict",
+        "dtype": "<class 'numpy.float64'>",
+        "encoding": "utf-8",
+        "input": "content",
+        "lowercase": true,
+        "max_df": 1.0,
+        "max_features": null,
+        "min_df": 1,
+        "ngram_range": [
+          1,
+          1
+        ],
+        "norm": "l2",
+        "preprocessor": null,
+        "smooth_idf": true,
+        "stop_words": null,
+        "strip_accents": null,
+        "sublinear_tf": false,
+        "token_pattern": "(?u)\\b\\w\\w+\\b",
+        "tokenizer": null,
+        "use_idf": true,
+        "vocabulary": null
+      }
+    },
+    {
+      "experiment_id": "gbc_unigram",
+      "model_name": "GradientBoostingClassifier",
+      "accuracy": 0.9787678384963453,
+      "precision": {
+        "0": 0.984789391575663,
+        "1": 0.9739157762413576
+      },
+      "recall": {
+        "0": 0.9681748466257669,
+        "1": 0.9875717017208413
+      },
+      "f1": {
+        "0": 0.9764114462490333,
+        "1": 0.9806962025316456
+      },
+      "support": {
+        "0": 2608,
+        "1": 3138
+      },
+      "macro_f1": 0.9785538243903394,
+      "weighted_f1": 0.978751433233864,
+      "confusion_matrix": {
+        "labels": [
+          0,
+          1
+        ],
+        "matrix": [
+          [
+            2525,
+            83
+          ],
+          [
+            39,
+            3099
+          ]
+        ]
+      },
+      "training_seconds": 564.4247952000005,
+      "inference_seconds": 3.0876323000120465,
+      "vocabulary_size": 89358,
+      "model_parameters": {
+        "ccp_alpha": 0.0,
+        "criterion": "deprecated",
+        "init": null,
+        "learning_rate": 0.1,
+        "loss": "log_loss",
+        "max_depth": 4,
+        "max_features": null,
+        "max_leaf_nodes": null,
+        "min_impurity_decrease": 0.0,
+        "min_samples_leaf": 1,
+        "min_samples_split": 2,
+        "min_weight_fraction_leaf": 0.0,
+        "n_estimators": 150,
+        "n_iter_no_change": null,
+        "random_state": 42,
+        "subsample": 0.8,
+        "tol": 0.0001,
+        "validation_fraction": 0.1,
+        "verbose": 0,
+        "warm_start": false
+      },
+      "tfidf_parameters": {
+        "analyzer": "word",
+        "binary": false,
+        "decode_error": "strict",
+        "dtype": "<class 'numpy.float64'>",
+        "encoding": "utf-8",
+        "input": "content",
+        "lowercase": true,
+        "max_df": 1.0,
+        "max_features": null,
+        "min_df": 1,
+        "ngram_range": [
+          1,
+          1
+        ],
+        "norm": "l2",
+        "preprocessor": null,
+        "smooth_idf": true,
+        "stop_words": null,
+        "strip_accents": null,
+        "sublinear_tf": false,
+        "token_pattern": "(?u)\\b\\w\\w+\\b",
+        "tokenizer": null,
+        "use_idf": true,
+        "vocabulary": null
+      }
+    },
+    {
+      "experiment_id": "linear_svc_unigram",
+      "model_name": "LinearSVC",
+      "accuracy": 0.9872955099199443,
+      "precision": {
+        "0": 0.9910887253002713,
+        "1": 0.9842022116903634
+      },
+      "recall": {
+        "0": 0.9808282208588958,
+        "1": 0.9926704907584448
+      },
+      "f1": {
+        "0": 0.9859317787627674,
+        "1": 0.9884182135491036
+      },
+      "support": {
+        "0": 2608,
+        "1": 3138
+      },
+      "macro_f1": 0.9871749961559355,
+      "weighted_f1": 0.9872896681396424,
+      "confusion_matrix": {
+        "labels": [
+          0,
+          1
+        ],
+        "matrix": [
+          [
+            2558,
+            50
+          ],
+          [
+            23,
+            3115
+          ]
+        ]
+      },
+      "training_seconds": 15.08806929999264,
+      "inference_seconds": 2.8755674000130966,
+      "vocabulary_size": 89358,
+      "model_parameters": {
+        "C": 1.0,
+        "class_weight": null,
+        "dual": "auto",
+        "fit_intercept": true,
+        "intercept_scaling": 1,
+        "loss": "squared_hinge",
+        "max_iter": 1000,
+        "multi_class": "ovr",
+        "penalty": "l2",
+        "random_state": 42,
+        "tol": 0.0001,
+        "verbose": 0
+      },
+      "tfidf_parameters": {
+        "analyzer": "word",
+        "binary": false,
+        "decode_error": "strict",
+        "dtype": "<class 'numpy.float64'>",
+        "encoding": "utf-8",
+        "input": "content",
+        "lowercase": true,
+        "max_df": 1.0,
+        "max_features": null,
+        "min_df": 1,
+        "ngram_range": [
+          1,
+          1
+        ],
+        "norm": "l2",
+        "preprocessor": null,
+        "smooth_idf": true,
+        "stop_words": null,
+        "strip_accents": null,
+        "sublinear_tf": false,
+        "token_pattern": "(?u)\\b\\w\\w+\\b",
+        "tokenizer": null,
+        "use_idf": true,
+        "vocabulary": null
+      }
+    }
+  ]
+}

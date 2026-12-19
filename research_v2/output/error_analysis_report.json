@@ -1,0 +1,1022 @@
+{
+  "model": {
+    "artifact": "linear_svc_unigram.joblib",
+    "class_direction": "LinearSVC coefficient > 0 predicts class 1; coefficient < 0 predicts class 0.",
+    "intercept": -0.29839424525837915,
+    "vocabulary_size": 89358
+  },
+  "feature_weights": {
+    "strongest_positive_count": 20,
+    "strongest_negative_count": 20,
+    "interpretation": "A positive coefficient contributes toward class 1; a negative coefficient contributes toward class 0. The contribution for an article is TF-IDF value times coefficient. These are model weights, not calibrated probabilities."
+  },
+  "vocabulary_coverage": {
+    "isot_test": {
+      "article_count": 5747,
+      "total_analyzer_tokens": 2205343,
+      "known_analyzer_tokens": 2194094,
+      "oov_analyzer_tokens": 11249,
+      "oov_rate": 0.005100793844767005,
+      "known_token_rate": 0.994899206155233,
+      "empty_analyzer_article_count": 0
+    },
+    "fa_kes": {
+      "article_count": 771,
+      "total_analyzer_tokens": 229871,
+      "known_analyzer_tokens": 224761,
+      "oov_analyzer_tokens": 5110,
+      "oov_rate": 0.022229859355899613,
+      "known_token_rate": 0.9777701406441004,
+      "empty_analyzer_article_count": 0
+    }
+  },
+  "confusion_category_counts": {
+    "0->0": 29,
+    "0->1": 333,
+    "1->0": 33,
+    "1->1": 376
+  },
+  "source_category_counts": {
+    "ahram": {
+      "0->1": 74,
+      "1->1": 74
+    },
+    "alalam": {
+      "0->0": 4,
+      "0->1": 36,
+      "1->0": 7,
+      "1->1": 41
+    },
+    "alaraby": {
+      "0->0": 1,
+      "0->1": 35,
+      "1->0": 2,
+      "1->1": 46
+    },
+    "arabiya": {
+      "0->0": 1,
+      "0->1": 10,
+      "1->0": 1,
+      "1->1": 8
+    },
+    "asharqalawsat": {
+      "0->0": 1,
+      "0->1": 3,
+      "1->1": 7
+    },
+    "dailysabah": {
+      "0->0": 1,
+      "0->1": 32,
+      "1->0": 1,
+      "1->1": 37
+    },
+    "etilaf": {
+      "0->0": 2,
+      "0->1": 20,
+      "1->0": 3,
+      "1->1": 13
+    },
+    "jordantimes": {
+      "0->1": 8,
+      "1->1": 18
+    },
+    "manar": {
+      "0->0": 6,
+      "0->1": 45,
+      "1->0": 3,
+      "1->1": 51
+    },
+    "nna": {
+      "0->1": 10,
+      "1->1": 3
+    },
+    "reuters": {
+      "0->1": 11,
+      "1->1": 8
+    },
+    "sana": {
+      "0->0": 5,
+      "0->1": 20,
+      "1->0": 2,
+      "1->1": 22
+    },
+    "sputnik": {
+      "0->0": 6,
+      "0->1": 10,
+      "1->0": 13,
+      "1->1": 24
+    },
+    "tass": {
+      "0->0": 1,
+      "0->1": 2,
+      "1->1": 2
+    },
+    "trt": {
+      "0->0": 1,
+      "0->1": 17,
+      "1->0": 1,
+      "1->1": 22
+    }
+  },
+  "deterministic_error_samples": [
+    {
+      "category": "0->0",
+      "external_article_id": "fa_kes_000029",
+      "true_label": 0,
+      "predicted_label": 0,
+      "article_title": "Syrian Opposition Sparks Aleppo Front to Relieve North Fractions",
+      "source": "asharqalawsat",
+      "date": "7/12/2016",
+      "location": "aleppo",
+      "text_preview": "posted on july by paula astih syrian opposition sparks aleppo front to relieve north fractions beirut opposition fractions in aleppo raged a huge and first of its kind assault as a response to the progress achieved by the regime forces along with the pro groups at the castello road these fractions rain showered districts dominated by assad forces with hundreds of missiles and bombarded tunnels thu",
+      "top_features": [
+        {
+          "feature": "said",
+          "tfidf_value": 0.02967081202804601,
+          "coefficient": 7.799157958550632,
+          "contribution": 0.23140734976519486
+        },
+        {
+          "feature": "the",
+          "tfidf_value": 0.14267868421775448,
+          "coefficient": -1.2045303068362019,
+          "contribution": -0.17186079927979736
+        },
+        {
+          "feature": "in",
+          "tfidf_value": 0.0578107890135204,
+          "coefficient": 1.9806379605094382,
+          "contribution": 0.11450224324718049
+        },
+        {
+          "feature": "opposition",
+          "tfidf_value": 0.11401844618722563,
+          "coefficient": 0.9927370373251073,
+          "contribution": 0.11319033446831855
+        },
+        {
+          "feature": "of",
+          "tfidf_value": 0.08192353252407347,
+          "coefficient": 1.1301099200139402,
+          "contribution": 0.0925825967880401
+        },
+        {
+          "feature": "regime",
+          "tfidf_value": 0.1909114259008552,
+          "coefficient": -0.42172078053292916,
+          "contribution": -0.08051131554356313
+        },
+        {
+          "feature": "told",
+          "tfidf_value": 0.03212820715997275,
+          "coefficient": 2.403003286364075,
+          "contribution": 0.07720418739040033
+        },
+        {
+          "feature": "on",
+          "tfidf_value": 0.016621952850264868,
+          "coefficient": 4.347004255966706,
+          "contribution": 0.0722556997825793
+        },
+        {
+          "feature": "forces",
+          "tfidf_value": 0.08676059570249753,
+          "coefficient": 0.7969141832012535,
+          "contribution": 0.06914074925831
+        },
+        {
+          "feature": "is",
+          "tfidf_value": 0.04699483582429653,
+          "coefficient": -1.2275154536984176,
+          "contribution": -0.05768688721834401
+        }
+      ]
+    },
+    {
+      "category": "0->0",
+      "external_article_id": "fa_kes_000074",
+      "true_label": 0,
+      "predicted_label": 0,
+      "article_title": "Three women killed while attending funeral in Syrias Madaya",
+      "source": "alaraby",
+      "date": "8/12/2016",
+      "location": "damascus",
+      "text_preview": "date of publication august hizballah and syrian regime forces reportedly targeted a funeral with mortars and artillery shells killing at least three women and injuring dozens more in the besieged town of madaya tags madaya syria hunger siege women hizbollah three women from the besieged town of madaya west of the syrian capital damascus were killed after being hit by artillery shells while attendi",
+      "top_features": [
+        {
+          "feature": "the",
+          "tfidf_value": 0.1609191759670989,
+          "coefficient": -1.2045303068362019,
+          "contribution": -0.1938320244034784
+        },
+        {
+          "feature": "of",
+          "tfidf_value": 0.12935565242776592,
+          "coefficient": 1.1301099200139402,
+          "contribution": 0.14618610601849358
+        },
+        {
+          "feature": "read",
+          "tfidf_value": 0.03140616231533643,
+          "coefficient": -4.178759721325931,
+          "contribution": -0.13123880608475222
+        },
+        {
+          "feature": "in",
+          "tfidf_value": 0.05588700180849678,
+          "coefficient": 1.9806379605094382,
+          "contribution": 0.11069191728096835
+        },
+        {
+          "feature": "told",
+          "tfidf_value": 0.036235578214280424,
+          "coefficient": 2.403003286364075,
+          "contribution": 0.08707421353221835
+        },
+        {
+          "feature": "forces",
+          "tfidf_value": 0.09785234314014794,
+          "coefficient": 0.7969141832012535,
+          "contribution": 0.07797992010785978
+        },
+        {
+          "feature": "reportedly",
+          "tfidf_value": 0.04445201002871852,
+          "coefficient": -1.7178554068816407,
+          "contribution": -0.07636212577459103
+        },
+        {
+          "feature": "madaya",
+          "tfidf_value": 0.4639948676598695,
+          "coefficient": -0.1482564221665398,
+          "contribution": -0.06879021898288938
+        },
+        {
+          "feature": "thursday",
+          "tfidf_value": 0.02459338797746049,
+          "coefficient": 2.549464955353821,
+          "contribution": 0.0626999807819555
+        },
+        {
+          "feature": "more",
+          "tfidf_value": 0.04692417354080764,
+          "coefficient": -1.1705336953776648,
+          "contribution": -0.05492632625726441
+        }
+      ]
+    },
+    {
+      "category": "0->0",
+      "external_article_id": "fa_kes_000320",
+      "true_label": 0,
+      "predicted_label": 0,
+      "article_title": "Russian strikes kill 10 in Aleppo",
+      "source": "trt",
+      "date": "6/8/2016",
+      "location": "aleppo",
+      "text_preview": "jun russian air strikes in aleppo syria killed ten civilians on tuesday two of the victims were minors russian jets drop phosphorus and cluster bombs in syrias aleppo youtube russian warplanes struck maaret al numan a city south of idlib with cluster munitions according to turkeys state run news agency anadolu the un deputy spokesman in february condemned russian strikes in syria saying the attack",
+      "top_features": [
+        {
+          "feature": "on",
+          "tfidf_value": 0.05965441403111139,
+          "coefficient": 4.347004255966706,
+          "contribution": 0.2593179916804412
+        },
+        {
+          "feature": "in",
+          "tfidf_value": 0.1086782972173052,
+          "coefficient": 1.9806379605094382,
+          "contribution": 0.2152523609521219
+        },
+        {
+          "feature": "us",
+          "tfidf_value": 0.05129461242688378,
+          "coefficient": -3.132286406038769,
+          "contribution": -0.16066941720775538
+        },
+        {
+          "feature": "watch",
+          "tfidf_value": 0.06077757599107782,
+          "coefficient": -2.283293753829262,
+          "contribution": -0.1387730596333113
+        },
+        {
+          "feature": "the",
+          "tfidf_value": 0.11379079192456815,
+          "coefficient": -1.2045303068362019,
+          "contribution": -0.13706445751203447
+        },
+        {
+          "feature": "youtube",
+          "tfidf_value": 0.16704270779286903,
+          "coefficient": -0.6789864019805167,
+          "contribution": -0.11341972714136297
+        },
+        {
+          "feature": "of",
+          "tfidf_value": 0.07840394963787381,
+          "coefficient": 1.1301099200139402,
+          "contribution": 0.08860508125403456
+        },
+        {
+          "feature": "subscribe",
+          "tfidf_value": 0.1671216930767968,
+          "coefficient": -0.5004922724691604,
+          "contribution": -0.08364311594689958
+        },
+        {
+          "feature": "killed",
+          "tfidf_value": 0.06573771755890376,
+          "coefficient": 0.9201579788504708,
+          "contribution": 0.060489085323243985
+        },
+        {
+          "feature": "tuesday",
+          "tfidf_value": 0.025285260943449055,
+          "coefficient": 2.156600105539832,
+          "contribution": 0.05453019641924443
+        }
+      ]
+    },
+    {
+      "category": "0->1",
+      "external_article_id": "fa_kes_000001",
+      "true_label": 0,
+      "predicted_label": 1,
+      "article_title": "Syria attack symptoms consistent with nerve agent use WHO",
+      "source": "nna",
+      "date": "4/5/2017",
+      "location": "idlib",
+      "text_preview": "wed apr syria attack symptoms consistent with nerve agent use who victims of a suspected chemical attack in syria appeared to show symptoms consistent with reaction to a nerve agent the world health organization said on wednesday some cases appear to show additional signs consistent with exposure to organophosphorus chemicals a category of chemicals that includes nerve agents who said in a stateme",
+      "top_features": [
+        {
+          "feature": "said",
+          "tfidf_value": 0.10043543064572136,
+          "coefficient": 7.799157958550632,
+          "contribution": 0.7833117882410378
+        },
+        {
+          "feature": "in",
+          "tfidf_value": 0.1490963798118806,
+          "coefficient": 1.9806379605094382,
+          "contribution": 0.2953059496299438
+        },
+        {
+          "feature": "the",
+          "tfidf_value": 0.14310105392793815,
+          "coefficient": -1.2045303068362019,
+          "contribution": -0.17236955639640322
+        },
+        {
+          "feature": "on",
+          "tfidf_value": 0.03751010681498963,
+          "coefficient": 4.347004255966706,
+          "contribution": 0.16305659396652566
+        },
+        {
+          "feature": "of",
+          "tfidf_value": 0.10168048639210696,
+          "coefficient": 1.1301099200139402,
+          "contribution": 0.11491012634356253
+        },
+        {
+          "feature": "attack",
+          "tfidf_value": 0.18015470399536762,
+          "coefficient": -0.6356139888833239,
+          "contribution": -0.11450885002259009
+        },
+        {
+          "feature": "had",
+          "tfidf_value": 0.06062861848280526,
+          "coefficient": 1.7276597466257484,
+          "contribution": 0.1047456236462725
+        },
+        {
+          "feature": "gas",
+          "tfidf_value": 0.2092725324741628,
+          "coefficient": 0.48047795241910957,
+          "contribution": 0.10055083790074736
+        },
+        {
+          "feature": "agent",
+          "tfidf_value": 0.18439026891365573,
+          "coefficient": -0.49999107099762174,
+          "contribution": -0.09219348803567821
+        },
+        {
+          "feature": "some",
+          "tfidf_value": 0.054838900418957406,
+          "coefficient": 1.4298094515530992,
+          "contribution": 0.07840917813180451
+        }
+      ]
+    },
+    {
+      "category": "0->1",
+      "external_article_id": "fa_kes_000002",
+      "true_label": 0,
+      "predicted_label": 1,
+      "article_title": "Homs governor says U.S. attack caused deaths but doesnt see big human losses",
+      "source": "nna",
+      "date": "4/7/2017",
+      "location": "homs",
+      "text_preview": "fri apr at homs governor says u s attack caused deaths but doesnt see big human losses a u s missile strike on an airbase near the syrian city of homs on friday caused deaths but is not believed to have resulted in big human casualties homs governor talal barazi said barazi said the attack served the interests of armed terrorist groups including islamic state adding that the targeted airbase had b",
+      "top_features": [
+        {
+          "feature": "said",
+          "tfidf_value": 0.09285221032267084,
+          "coefficient": 7.799157958550632,
+          "contribution": 0.7241690551070754
+        },
+        {
+          "feature": "the",
+          "tfidf_value": 0.21394813670305948,
+          "coefficient": -1.2045303068362019,
+          "contribution": -0.25770701474996993
+        },
+        {
+          "feature": "in",
+          "tfidf_value": 0.12599354368254007,
+          "coefficient": 1.9806379605094382,
+          "contribution": 0.24954759539674295
+        },
+        {
+          "feature": "on",
+          "tfidf_value": 0.048765887980483265,
+          "coefficient": 4.347004255966706,
+          "contribution": 0.21198552259715636
+        },
+        {
+          "feature": "friday",
+          "tfidf_value": 0.051746895526904174,
+          "coefficient": 2.238950853739345,
+          "contribution": 0.11585875591832279
+        },
+        {
+          "feature": "attack",
+          "tfidf_value": 0.1561428791716909,
+          "coefficient": -0.6356139888833239,
+          "contribution": -0.09924659826604532
+        },
+        {
+          "feature": "of",
+          "tfidf_value": 0.08652572802776794,
+          "coefficient": 1.1301099200139402,
+          "contribution": 0.09778358358060876
+        },
+        {
+          "feature": "this",
+          "tfidf_value": 0.026502666080052417,
+          "coefficient": -3.000597338504098,
+          "contribution": -0.07952382930306812
+        },
+        {
+          "feature": "big",
+          "tfidf_value": 0.0934381845599889,
+          "coefficient": -0.6245808833202439,
+          "contribution": -0.05835970384831784
+        },
+        {
+          "feature": "he",
+          "tfidf_value": 0.10200257525655726,
+          "coefficient": -0.5579135967031257,
+          "contribution": -0.05690862363436711
+        }
+      ]
+    },
+    {
+      "category": "0->1",
+      "external_article_id": "fa_kes_000003",
+      "true_label": 0,
+      "predicted_label": 1,
+      "article_title": "Death toll from Aleppo bomb attack at least 112",
+      "source": "nna",
+      "date": "4/16/2017",
+      "location": "aleppo",
+      "text_preview": "sun apr death toll from aleppo bomb attack at least the death toll from a bomb blast on a crowded syrian bus convoy outside aleppo reached at least people the syrian observatory for human rights monitoring group said on sunday syrian rescue workers the civil defence said that they had carted away at least bodies from the site of saturdays blast which hit buses carrying shiite residents as they wai",
+      "top_features": [
+        {
+          "feature": "said",
+          "tfidf_value": 0.08568500757645883,
+          "coefficient": 7.799157958550632,
+          "contribution": 0.6682709087684101
+        },
+        {
+          "feature": "the",
+          "tfidf_value": 0.17168140593637837,
+          "coefficient": -1.2045303068362019,
+          "contribution": -0.20679545657061638
+        },
+        {
+          "feature": "on",
+          "tfidf_value": 0.03600134421407715,
+          "coefficient": 4.347004255966706,
+          "contribution": 0.1564979965191157
+        },
+        {
+          "feature": "government",
+          "tfidf_value": 0.10038100338779693,
+          "coefficient": 0.9763651345958843,
+          "contribution": 0.09800851188359626
+        },
+        {
+          "feature": "shiite",
+          "tfidf_value": 0.19203196705966544,
+          "coefficient": -0.4775023409303194,
+          "contribution": -0.09169571380444423
+        },
+        {
+          "feature": "of",
+          "tfidf_value": 0.0709749888042864,
+          "coefficient": 1.1301099200139402,
+          "contribution": 0.08020953892060241
+        },
+        {
+          "feature": "attack",
+          "tfidf_value": 0.11527224813145696,
+          "coefficient": -0.6356139888833239,
+          "contribution": -0.07326865344238363
+        },
+        {
+          "feature": "in",
+          "tfidf_value": 0.03577482541675468,
+          "coefficient": 1.9806379605094382,
+          "contribution": 0.0708569772510222
+        },
+        {
+          "feature": "including",
+          "tfidf_value": 0.05706662310094549,
+          "coefficient": 1.2231264294316688,
+          "contribution": 0.06979969495318225
+        },
+        {
+          "feature": "out",
+          "tfidf_value": 0.061822371149787975,
+          "coefficient": -0.9960797035098704,
+          "contribution": -0.06158000912515797
+        }
+      ]
+    },
+    {
+      "category": "1->0",
+      "external_article_id": "fa_kes_000013",
+      "true_label": 1,
+      "predicted_label": 0,
+      "article_title": "Syrian opposition remains divided",
+      "source": "alaraby",
+      "date": "2/23/2015",
+      "location": "idlib",
+      "text_preview": "february the sawaiq al rahman brigade has announced it has killed several nusra front fighters as clashes between opposition groups continue tags syria free syrian army opposition groups sawaiq al rahman brigade al nusra front idlib the sawaiq al rahman brigade announced on monday that it had killed six nusra front fighters and injured several others in the countryside south of idlib in northwest ",
+      "top_features": [
+        {
+          "feature": "the",
+          "tfidf_value": 0.15398686243545903,
+          "coefficient": -1.2045303068362019,
+          "contribution": -0.18548184265812748
+        },
+        {
+          "feature": "brigade",
+          "tfidf_value": 0.37921212947549804,
+          "coefficient": -0.358117769902808,
+          "contribution": -0.13580260212786024
+        },
+        {
+          "feature": "said",
+          "tfidf_value": 0.013250652198686048,
+          "coefficient": 7.799157958550632,
+          "contribution": 0.10334392955136873
+        },
+        {
+          "feature": "in",
+          "tfidf_value": 0.04979118333844103,
+          "coefficient": 1.9806379605094382,
+          "contribution": 0.09861830781880136
+        },
+        {
+          "feature": "had",
+          "tfidf_value": 0.04499357562824836,
+          "coefficient": 1.7276597466257484,
+          "contribution": 0.077733589469686
+        },
+        {
+          "feature": "opposition",
+          "tfidf_value": 0.07637904078426182,
+          "coefficient": 0.9927370373251073,
+          "contribution": 0.07582430266190161
+        },
+        {
+          "feature": "on",
+          "tfidf_value": 0.01670215027197981,
+          "coefficient": 4.347004255966706,
+          "contribution": 0.0726043183160917
+        },
+        {
+          "feature": "nusra",
+          "tfidf_value": 0.4942751872487481,
+          "coefficient": -0.13958225536221655,
+          "contribution": -0.06899204540576216
+        },
+        {
+          "feature": "of",
+          "tfidf_value": 0.060367117297226075,
+          "coefficient": 1.1301099200139402,
+          "contribution": 0.0682214781002403
+        },
+        {
+          "feature": "al",
+          "tfidf_value": 0.43430142501676267,
+          "coefficient": -0.15244505729552366,
+          "contribution": -0.06620710562020796
+        }
+      ]
+    },
+    {
+      "category": "1->0",
+      "external_article_id": "fa_kes_000085",
+      "true_label": 1,
+      "predicted_label": 0,
+      "article_title": "Syrian airbase struck by US missiles Whats the damage?",
+      "source": "alaraby",
+      "date": "4/7/2017",
+      "location": "homs",
+      "text_preview": "date of publication april a salvo of us cruise missiles have severely damaged a syrian regime airbase that was used as a launchpad for a devastating chemical attack on an opposition village in idlib tags shayrat cruise missiles us homs idlib khan sheikhun fifty nine us cruise missiles struck a syrian regime airbase in homs province early friday morning which appears to have caused severe damage to",
+      "top_features": [
+        {
+          "feature": "us",
+          "tfidf_value": 0.11951852710232617,
+          "coefficient": -3.132286406038769,
+          "contribution": -0.37436625771239246
+        },
+        {
+          "feature": "the",
+          "tfidf_value": 0.15024439051716343,
+          "coefficient": -1.2045303068362019,
+          "contribution": -0.180973921810057
+        },
+        {
+          "feature": "regime",
+          "tfidf_value": 0.4257206057264983,
+          "coefficient": -0.42172078053292916,
+          "contribution": -0.17953522613593026
+        },
+        {
+          "feature": "said",
+          "tfidf_value": 0.022054688466780825,
+          "coefficient": 7.799157958550632,
+          "contribution": 0.1720079990790485
+        },
+        {
+          "feature": "read",
+          "tfidf_value": 0.031047663366871706,
+          "coefficient": -4.178759721325931,
+          "contribution": -0.12974072511877013
+        },
+        {
+          "feature": "in",
+          "tfidf_value": 0.0644572319342057,
+          "coefficient": 1.9806379605094382,
+          "contribution": 0.127666440398249
+        },
+        {
+          "feature": "on",
+          "tfidf_value": 0.02779944077095318,
+          "coefficient": 4.347004255966706,
+          "contribution": 0.12084428734482784
+        },
+        {
+          "feature": "appears",
+          "tfidf_value": 0.15012453921546098,
+          "coefficient": -0.7572136515798868,
+          "contribution": -0.11367635053108713
+        },
+        {
+          "feature": "missiles",
+          "tfidf_value": 0.22634786349958336,
+          "coefficient": -0.40345864676816656,
+          "contribution": -0.09132200270640758
+        },
+        {
+          "feature": "of",
+          "tfidf_value": 0.07307375286697665,
+          "coefficient": 1.1301099200139402,
+          "contribution": 0.0825813730076174
+        }
+      ]
+    },
+    {
+      "category": "1->0",
+      "external_article_id": "fa_kes_000317",
+      "true_label": 1,
+      "predicted_label": 0,
+      "article_title": "US-led air strikes in Syria kill dozens of civilians",
+      "source": "trt",
+      "date": "6/14/2016",
+      "location": "aleppo",
+      "text_preview": "jul dozens of civilians have reportedly been killed by us led air strikes as they fled from the front lines of a battle raging in the city of manbij in the governorate of aleppo trt world and agencies the us military is investigating reports that at least civilians mostly women and children were killed in air strikes early on tuesday morning in the northern syrian village of tokhar part of the cit",
+      "top_features": [
+        {
+          "feature": "us",
+          "tfidf_value": 0.1369795098523299,
+          "coefficient": -3.132286406038769,
+          "contribution": -0.42905905661630656
+        },
+        {
+          "feature": "the",
+          "tfidf_value": 0.26046188867585474,
+          "coefficient": -1.2045303068362019,
+          "contribution": -0.313734238685864
+        },
+        {
+          "feature": "in",
+          "tfidf_value": 0.15076340815184708,
+          "coefficient": 1.9806379605094382,
+          "contribution": 0.2986077292413264
+        },
+        {
+          "feature": "on",
+          "tfidf_value": 0.05310130380753787,
+          "coefficient": 4.347004255966706,
+          "contribution": 0.23083159364874817
+        },
+        {
+          "feature": "of",
+          "tfidf_value": 0.1570301550751258,
+          "coefficient": 1.1301099200139402,
+          "contribution": 0.17746133599172703
+        },
+        {
+          "feature": "said",
+          "tfidf_value": 0.018054824334228215,
+          "coefficient": 7.799157958550632,
+          "contribution": 0.1408124268965296
+        },
+        {
+          "feature": "watch",
+          "tfidf_value": 0.04637235861835016,
+          "coefficient": -2.283293753829262,
+          "contribution": -0.10588171678360947
+        },
+        {
+          "feature": "sought",
+          "tfidf_value": 0.060595526292538705,
+          "coefficient": 1.0840339705804085,
+          "contribution": 0.06568760896631028
+        },
+        {
+          "feature": "youtube",
+          "tfidf_value": 0.09558826866698754,
+          "coefficient": -0.6789864019805167,
+          "contribution": -0.06490313461374483
+        },
+        {
+          "feature": "subscribe",
+          "tfidf_value": 0.12751128944992388,
+          "coefficient": -0.5004922724691604,
+          "contribution": -0.06381841502226528
+        }
+      ]
+    },
+    {
+      "category": "1->1",
+      "external_article_id": "fa_kes_000009",
+      "true_label": 1,
+      "predicted_label": 1,
+      "article_title": "Explosion rocks down town Damascus",
+      "source": "nna",
+      "date": "2/1/2015",
+      "location": "damascus",
+      "text_preview": "sun feb explosion rocks down town damascus an explosion inside a bus killed six people and injured another ten in down town damascus according to preliminary reports on sunday syrias government run tv said the explosion took place in al kalassa region of the syrian capital and that people were injured and an unspecified number of others killed",
+      "top_features": [
+        {
+          "feature": "said",
+          "tfidf_value": 0.03553383394721248,
+          "coefficient": 7.799157958550632,
+          "contribution": 0.2771339838272188
+        },
+        {
+          "feature": "killed",
+          "tfidf_value": 0.1974282194775643,
+          "coefficient": 0.9201579788504708,
+          "contribution": 0.18166515140252273
+        },
+        {
+          "feature": "capital",
+          "tfidf_value": 0.10576136986651177,
+          "coefficient": 1.595207710306035,
+          "contribution": 0.16871135266358792
+        },
+        {
+          "feature": "on",
+          "tfidf_value": 0.02985973447076926,
+          "coefficient": 4.347004255966706,
+          "contribution": 0.1298003928264697
+        },
+        {
+          "feature": "in",
+          "tfidf_value": 0.05934371679737041,
+          "coefficient": 1.9806379605094382,
+          "contribution": 0.11753841820659341
+        },
+        {
+          "feature": "explosion",
+          "tfidf_value": 0.5228786364345073,
+          "coefficient": 0.1970476254222464,
+          "contribution": 0.10303199369344175
+        },
+        {
+          "feature": "region",
+          "tfidf_value": 0.10586081896148068,
+          "coefficient": 0.9516500176347387,
+          "contribution": 0.10074245023152097
+        },
+        {
+          "feature": "reports",
+          "tfidf_value": 0.09870123210662338,
+          "coefficient": -0.9501612684453646,
+          "contribution": -0.09378208789554962
+        },
+        {
+          "feature": "damascus",
+          "tfidf_value": 0.3449293991659708,
+          "coefficient": 0.2697840882206143,
+          "contribution": 0.09305646345447575
+        },
+        {
+          "feature": "people",
+          "tfidf_value": 0.10323381742418498,
+          "coefficient": 0.8590536562024789,
+          "contribution": 0.08868338830198529
+        }
+      ]
+    },
+    {
+      "category": "1->1",
+      "external_article_id": "fa_kes_000011",
+      "true_label": 1,
+      "predicted_label": 1,
+      "article_title": "Syrian regime steps up aerial assault on Douma",
+      "source": "alaraby",
+      "date": "2/12/2015",
+      "location": "damascus",
+      "text_preview": "february casualties mount in the eastern ghouta city as the regime continues its assault for the tenth day in a row more than people have been killed as troops allied to the syrian regime stepped up attacks on syrias eastern ghouta governorate focusing on the city of douma around northeast of damascus regime aircraft have dropped more than bombs on the city in at least airstrikes during the past t",
+      "top_features": [
+        {
+          "feature": "said",
+          "tfidf_value": 0.04246343303229374,
+          "coefficient": 7.799157958550632,
+          "contribution": 0.3311790216811955
+        },
+        {
+          "feature": "the",
+          "tfidf_value": 0.2722597883598895,
+          "coefficient": -1.2045303068362019,
+          "contribution": -0.3279451664122971
+        },
+        {
+          "feature": "on",
+          "tfidf_value": 0.05352420612472566,
+          "coefficient": 4.347004255966706,
+          "contribution": 0.23266995182142164
+        },
+        {
+          "feature": "this",
+          "tfidf_value": 0.0484810940894865,
+          "coefficient": -3.000597338504098,
+          "contribution": -0.14547224189267993
+        },
+        {
+          "feature": "of",
+          "tfidf_value": 0.12310725286208923,
+          "coefficient": 1.1301099200139402,
+          "contribution": 0.13912472768511158
+        },
+        {
+          "feature": "in",
+          "tfidf_value": 0.06205200666986982,
+          "coefficient": 1.9806379605094382,
+          "contribution": 0.12290255993612902
+        },
+        {
+          "feature": "regime",
+          "tfidf_value": 0.2868843720298839,
+          "coefficient": -0.42172078053292916,
+          "contribution": -0.12098510129514188
+        },
+        {
+          "feature": "edited",
+          "tfidf_value": 0.05247520577381322,
+          "coefficient": 1.3414260270594678,
+          "contribution": 0.07039160680029431
+        },
+        {
+          "feature": "attacks",
+          "tfidf_value": 0.08885743552558868,
+          "coefficient": 0.7418724853874544,
+          "contribution": 0.06592088653852396
+        },
+        {
+          "feature": "ghouta",
+          "tfidf_value": 0.26450739669126344,
+          "coefficient": 0.24320991129749625,
+          "contribution": 0.06433082048681384
+        }
+      ]
+    },
+    {
+      "category": "1->1",
+      "external_article_id": "fa_kes_000012",
+      "true_label": 1,
+      "predicted_label": 1,
+      "article_title": "Hizballah leads regime offensive in southern Syria",
+      "source": "alaraby",
+      "date": "2/12/2015",
+      "location": "damascus",
+      "text_preview": "february free syrian army and nusra front fighters pushed from town of deir al adas and surrounding areas as rebels claim iranian backed lebanese group wants to set up permanent base hizballah fighters backed by syrian and iranian forces have pushed the nusra front and from the town of deir al adas reports say in a major offensive in the daraa governorate the london based syrian observatory for hu",
+      "top_features": [
+        {
+          "feature": "said",
+          "tfidf_value": 0.03450308137611179,
+          "coefficient": 7.799157958550632,
+          "contribution": 0.26909498170902235
+        },
+        {
+          "feature": "the",
+          "tfidf_value": 0.20739465470090884,
+          "coefficient": -1.2045303068362019,
+          "contribution": -0.24981314706307386
+        },
+        {
+          "feature": "in",
+          "tfidf_value": 0.08643344366649297,
+          "coefficient": 1.9806379605094382,
+          "contribution": 0.17119335958341006
+        },
+        {
+          "feature": "of",
+          "tfidf_value": 0.12146392356726363,
+          "coefficient": 1.1301099200139402,
+          "contribution": 0.13726758494717964
+        },
+        {
+          "feature": "on",
+          "tfidf_value": 0.0289935741199371,
+          "coefficient": 4.347004255966706,
+          "contribution": 0.1260351900950527
+        },
+        {
+          "feature": "deir",
+          "tfidf_value": 0.314288655443476,
+          "coefficient": 0.31152596579903763,
+          "contribution": 0.09790907692670983
+        },
+        {
+          "feature": "forces",
+          "tfidf_value": 0.1008906628822166,
+          "coefficient": 0.7969141832012535,
+          "contribution": 0.08040120020341467
+        },
+        {
+          "feature": "opposition",
+          "tfidf_value": 0.07458063818558874,
+          "coefficient": 0.9927370373251073,
+          "contribution": 0.07403896179417714
+        },
+        {
+          "feature": "army",
+          "tfidf_value": 0.10983117447425503,
+          "coefficient": 0.5341875957557972,
+          "contribution": 0.05867045103143778
+        },
+        {
+          "feature": "edited",
+          "tfidf_value": 0.04263801030088991,
+          "coefficient": 1.3414260270594678,
+          "contribution": 0.05719573675964341
+        }
+      ]
+    }
+  ],
+  "observed_evidence": [
+    "ISOT reserved test accuracy was 98.63%, but FA-KES accuracy was 52.53%.",
+    "FA-KES fake-class recall was 8.01%, with 333 fake articles predicted as credible.",
+    "FA-KES prediction distribution was 62 fake and 709 credible.",
+    "The fixed majority baseline was 53.05% accuracy.",
+    "The external dataset is Syrian War focused, while ISOT is a different corpus.",
+    "FA-KES labels are 0=fake and 1=credible, while ISOT labels derive from source partitions.",
+    "FA-KES source values are concentrated across publishers; source-category counts are included for inspection."
+  ],
+  "hypotheses": [
+    "Publisher/source style may be encoded in wording and article templates.",
+    "Political and Syrian War topics may differ from ISOT topic and source patterns.",
+    "Reuters-style dateline removal and domain-specific boilerplate may shift vocabulary.",
+    "FA-KES credibility labeling may differ from ISOT source-derived labeling.",
+    "The 0.80 near-duplicate threshold may leave some residual near-duplicates."
+  ],
+  "beginner_explanation": "The model does not read facts. It learns which words are more common in the training class. A positive coefficient pushes a prediction toward class 1; a negative coefficient pushes toward class 0. The fitted vectorizer converts text to TF-IDF numbers. A feature contribution is TF-IDF value times coefficient. This is an explanation of the model's text pattern, not proof that an article is true or false.",
+  "limitations": [
+    "Feature weights show association, not causation.",
+    "LinearSVC scores are not calibrated probabilities.",
+    "The 0.80 near-duplicate threshold is an approximate overlap control.",
+    "The analysis does not establish a single cause of generalization failure."
+  ]
+}

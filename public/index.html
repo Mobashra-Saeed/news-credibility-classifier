@@ -648,26 +648,27 @@ python -m flask --app api/index.py run --port 5000 -->
   <div class="container">
 
     <div class="header-badge">
-      <span id="selectedModelLabel">Gradient Boosting Classifier</span>
+      <span id="selectedModelLabel">Research LinearSVC (experimental)</span>
     </div>
 
     <h1>News Credibility Engine</h1>
-    <p class="subtitle">Classifies article text using TF-IDF and Gradient Boosting, based on patterns learned from the ISOT dataset.</p>
+    <p class="subtitle">Experimental News Text-Pattern Classification</p>
 
     <!-- Main Interactive Card -->
     <div class="main-card">
 
       <div class="samples-row">
         <span class="sample-lbl">Try Sample Text:</span>
-        <button class="sample-btn" onclick="loadSample('real')">📰 Real Article Snippet</button>
-        <button class="sample-btn" onclick="loadSample('fake')">⚠️ Clickbait Snippet</button>
+        <button class="sample-btn" onclick="loadSample('real')">📰 Illustrative Real-Pattern Sample</button>
+        <button class="sample-btn" onclick="loadSample('fake')">⚠️ Illustrative Fake-Pattern Sample</button>
       </div>
 
       <div class="model-selector-row">
         <label for="modelSelect">Prediction model</label>
         <select id="modelSelect">
-          <option value="gbc" selected>Gradient Boosting Classifier</option>
-          <option value="lr">Logistic Regression</option>
+          <option value="research_svc" selected>Research LinearSVC (experimental)</option>
+          <option value="gbc">Gradient Boosting (original exploratory)</option>
+          <option value="lr">Logistic Regression (original exploratory)</option>
         </select>
       </div>
 
@@ -695,9 +696,9 @@ python -m flask --app api/index.py run --port 5000 -->
         </div>
 
         <!-- Confidence Progress Bar -->
-        <div class="confidence-section">
+        <div class="confidence-section" hidden>
           <div class="confidence-meta">
-            <span>Model class probability for ISOT text patterns </span>
+            <span>Uncalibrated model probability for ISOT text patterns </span>
             <span id="confidenceVal">0%</span>
           </div>
           <div class="progress-track">
@@ -708,9 +709,10 @@ python -m flask --app api/index.py run --port 5000 -->
     </div>
 
     <section class="metrics-panel" aria-labelledby="metricsTitle">
-      <h2 id="metricsTitle">Held-out ISOT test set evaluation metrics</h2>
-      <p class="metrics-note">These metrics describe classification against held-out ISOT dataset labels. They do not verify factual truth.</p>
-      <p class="metrics-accuracy" id="metricsAccuracy" aria-live="polite">Overall test accuracy: Not available</p>
+      <h2 id="metricsTitle">ISOT evaluation metrics</h2>
+      <p class="metrics-note">Original GBC/LR figures are exploratory single-split metrics: the original test set was used for model selection and duplicate leakage remains. Research LinearSVC uses a reserved ISOT test set and a separate FA-KES external evaluation; these figures are not directly comparable. No result verifies factual truth.</p>
+      <p class="metrics-accuracy" id="metricsAccuracy" aria-live="polite">Test accuracy: Not available</p>
+      <p class="metrics-accuracy" id="externalMetricsAccuracy" aria-live="polite" hidden></p>
       <p class="metrics-model" id="metricsModel" hidden></p>
       <p class="metrics-status" id="metricsStatus" role="status">Loading evaluation metrics...</p>
       <div class="metrics-table-wrap">
@@ -760,8 +762,9 @@ python -m flask --app api/index.py run --port 5000 -->
     }
 
     const modelLabels = {
-      gbc: "Gradient Boosting Classifier",
-      lr: "Logistic Regression"
+      research_svc: "Research LinearSVC (experimental)",
+      gbc: "Gradient Boosting (original exploratory)",
+      lr: "Logistic Regression (original exploratory)"
     };
 
     function updateSelectedModelLabel(modelKey) {
@@ -773,6 +776,8 @@ python -m flask --app api/index.py run --port 5000 -->
       const status = document.getElementById('metricsStatus');
       const modelName = document.getElementById('metricsModel');
       const accuracySummary = document.getElementById('metricsAccuracy');
+      const externalAccuracySummary =
+        document.getElementById('externalMetricsAccuracy');
       const table = document.getElementById('metricsTable');
       const rowsElement = document.getElementById('metricsRows');
 
@@ -792,10 +797,21 @@ python -m flask --app api/index.py run --port 5000 -->
           throw new Error('The evaluation metrics response has an invalid format.');
         }
 
+        const isResearchModel = modelKey === 'research_svc';
         accuracySummary.textContent =
           typeof report.accuracy === 'number' && Number.isFinite(report.accuracy)
-            ? `Overall test accuracy: ${(report.accuracy * 100).toFixed(1)}%`
-            : 'Overall test accuracy: Not available';
+            ? isResearchModel
+              ? `Reserved ISOT test accuracy: ${(report.accuracy * 100).toFixed(1)}%`
+              : `Original exploratory ISOT split accuracy: ${(report.accuracy * 100).toFixed(1)}%`
+            : 'Test accuracy: Not available';
+
+        if (isResearchModel && typeof data.external_accuracy === 'number') {
+          externalAccuracySummary.textContent =
+            `FA-KES external accuracy: ${(data.external_accuracy * 100).toFixed(1)}%`;
+          externalAccuracySummary.hidden = false;
+        } else {
+          externalAccuracySummary.hidden = true;
+        }
 
         const rows = Object.entries(report).filter(([, values]) =>
           values &&
@@ -838,7 +854,8 @@ python -m flask --app api/index.py run --port 5000 -->
         table.hidden = false;
       } catch (error) {
         table.hidden = true;
-        accuracySummary.textContent = 'Overall test accuracy: Not available';
+        accuracySummary.textContent = 'Test accuracy: Not available';
+        externalAccuracySummary.hidden = true;
         status.hidden = false;
         status.textContent = error.message;
       }
@@ -847,6 +864,8 @@ python -m flask --app api/index.py run --port 5000 -->
     document.getElementById('modelSelect').addEventListener('change', event => {
       const selectedModel = event.target.value;
       updateSelectedModelLabel(selectedModel);
+      document.querySelector('.confidence-section').hidden =
+        selectedModel === 'research_svc';
       loadMetrics(selectedModel);
     });
 
@@ -858,6 +877,8 @@ python -m flask --app api/index.py run --port 5000 -->
       const submitBtn = document.getElementById('submitBtn');
       const progressFill = document.getElementById('progressFill');
       const confidenceVal = document.getElementById('confidenceVal');
+      const confidenceSection =
+        document.querySelector('.confidence-section');
       const selectedModel = document.getElementById('modelSelect').value;
 
       if (!text.trim()) {
@@ -885,11 +906,15 @@ python -m flask --app api/index.py run --port 5000 -->
           updateSelectedModelLabel(data.model || selectedModel);
           resultCard.style.display = "block";
           const conf = data.confidence;
-          confidenceVal.innerText = conf + "%";
-
-          setTimeout(() => {
-            progressFill.style.width = conf + "%";
-          }, 50);
+          if (selectedModel === 'research_svc') {
+            confidenceSection.hidden = true;
+          } else {
+            confidenceSection.hidden = false;
+            confidenceVal.innerText = conf + "%";
+            setTimeout(() => {
+              progressFill.style.width = conf + "%";
+            }, 50);
+          }
 
           if (data.prediction === "Not A Fake News") {
             resultCard.className = "authentic";

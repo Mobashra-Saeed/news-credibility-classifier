@@ -1,0 +1,339 @@
+{
+  "schema_version": 1,
+  "source": {
+    "official_record_url": "https://zenodo.org/records/2607278",
+    "official_download_url": "https://zenodo.org/records/2607278/files/FA-KES-Dataset.csv?download=1",
+    "file_name": "FA-KES-Dataset.csv",
+    "file_size_bytes": 1619809,
+    "official_md5": "55d0ec452440a4ed46aac1e330b40e83",
+    "actual_md5": "55d0ec452440a4ed46aac1e330b40e83",
+    "checksum_verified": true,
+    "sha256": "90822dc38d080fa220960d4b7c704fb66adba0feaf038ab44e56ec4d6f2e15ab",
+    "provenance": "Official Zenodo record 2607278 for FA-KES: A Fake News Dataset around the Syrian War.",
+    "label_mapping": {
+      "0": "fake",
+      "1": "credible",
+      "documentation": "Official Zenodo record description states labels are 0 (fake) or 1 (credible)."
+    }
+  },
+  "input": {
+    "article_count": 804,
+    "class_distribution": {
+      "0": 378,
+      "1": 426
+    },
+    "article_body_available_count": 804,
+    "article_body_missing_count": 0,
+    "article_body_word_count": {
+      "minimum": 15,
+      "median": 264.5,
+      "maximum": 1386
+    },
+    "columns": [
+      "unit_id",
+      "article_title",
+      "article_content",
+      "source",
+      "date",
+      "location",
+      "labels",
+      "external_article_id",
+      "source_row",
+      "label",
+      "original_article_content",
+      "normalized_text"
+    ]
+  },
+  "normalization": {
+    "function": "research_v2.prepare_dataset.normalize_text",
+    "exact_same_function_used": true,
+    "url_and_html_removed_before_punctuation": true,
+    "reuters_datelines_removed": true,
+    "reuters_identifiers_removed": true,
+    "final_normalization_before_duplicate_detection": true
+  },
+  "internal_duplicate_detection": {
+    "exact_normalized_duplicate_groups": 15,
+    "same_label_duplicate_groups": 3,
+    "same_label_duplicate_rows_removed": 3,
+    "conflicting_label_groups": 12,
+    "conflicting_label_rows_removed": 27,
+    "conflicting_label_group_details": [
+      {
+        "normalized_text_sha256": "a863972609e043f83992fcc53549353c6fcf5e3946034e2d26cbe9e04be44e90",
+        "external_article_ids": [
+          "fa_kes_000040",
+          "fa_kes_000351"
+        ],
+        "labels": [
+          0,
+          1
+        ],
+        "source_rows": [
+          40,
+          351
+        ]
+      },
+      {
+        "normalized_text_sha256": "9e5e0dc5687017ed001f4a6d8ffc4ac8e6855de12aa72d05b167b59d2dac7340",
+        "external_article_ids": [
+          "fa_kes_000409",
+          "fa_kes_000528"
+        ],
+        "labels": [
+          0,
+          1
+        ],
+        "source_rows": [
+          409,
+          528
+        ]
+      },
+      {
+        "normalized_text_sha256": "f63b1464b369cadea88d3eb572b1136503b529b7dd431440f2e902512c7f80ab",
+        "external_article_ids": [
+          "fa_kes_000410",
+          "fa_kes_000479"
+        ],
+        "labels": [
+          0,
+          1
+        ],
+        "source_rows": [
+          410,
+          479
+        ]
+      },
+      {
+        "normalized_text_sha256": "3fcae8afada3c25b699827c6cfdcd8ed4b972aaffbeefb6a15ffc6fda9f2165f",
+        "external_article_ids": [
+          "fa_kes_000411",
+          "fa_kes_000481"
+        ],
+        "labels": [
+          0,
+          1
+        ],
+        "source_rows": [
+          411,
+          481
+        ]
+      },
+      {
+        "normalized_text_sha256": "2f5256e3a5c8f220f75811199b1babc8634ed6dc77b6ec7c8137a295c29583ac",
+        "external_article_ids": [
+          "fa_kes_000462",
+          "fa_kes_000463",
+          "fa_kes_000464",
+          "fa_kes_000465"
+        ],
+        "labels": [
+          0,
+          1
+        ],
+        "source_rows": [
+          462,
+          463,
+          464,
+          465
+        ]
+      },
+      {
+        "normalized_text_sha256": "879fd8e9f42893d034971274b65da475490fc9dfdf02a3419c070be5e6f2c343",
+        "external_article_ids": [
+          "fa_kes_000494",
+          "fa_kes_000495"
+        ],
+        "labels": [
+          0,
+          1
+        ],
+        "source_rows": [
+          494,
+          495
+        ]
+      },
+      {
+        "normalized_text_sha256": "4ceecff89500dfc45fbaf3da540ad59ba916f7264fd823f2b0a3fa16e9e2d9a8",
+        "external_article_ids": [
+          "fa_kes_000502",
+          "fa_kes_000503"
+        ],
+        "labels": [
+          0,
+          1
+        ],
+        "source_rows": [
+          502,
+          503
+        ]
+      },
+      {
+        "normalized_text_sha256": "10a1958c74364d1e37f1d152a24224d2fa0d0dfffe4a6a6a9d78c7fdbb52152e",
+        "external_article_ids": [
+          "fa_kes_000537",
+          "fa_kes_000538"
+        ],
+        "labels": [
+          0,
+          1
+        ],
+        "source_rows": [
+          537,
+          538
+        ]
+      },
+      {
+        "normalized_text_sha256": "ba062b49a8d957ff6a45d47db34b81502819bc254bb0c53c666e0e9b98ced941",
+        "external_article_ids": [
+          "fa_kes_000539",
+          "fa_kes_000540"
+        ],
+        "labels": [
+          0,
+          1
+        ],
+        "source_rows": [
+          539,
+          540
+        ]
+      },
+      {
+        "normalized_text_sha256": "e0d742f87b1402c50a39b81944092eede79d421021baf14fb1e06a62790c9368",
+        "external_article_ids": [
+          "fa_kes_000544",
+          "fa_kes_000545",
+          "fa_kes_000546"
+        ],
+        "labels": [
+          0,
+          1
+        ],
+        "source_rows": [
+          544,
+          545,
+          546
+        ]
+      },
+      {
+        "normalized_text_sha256": "50f133ad760a6f466b7fe87439bd67d8b8314bcc4852ae8e6e4b33ff80e23c32",
+        "external_article_ids": [
+          "fa_kes_000548",
+          "fa_kes_000549"
+        ],
+        "labels": [
+          0,
+          1
+        ],
+        "source_rows": [
+          548,
+          549
+        ]
+      },
+      {
+        "normalized_text_sha256": "ebaf376accd7107ecdac64ed7a137db3c79c8777779e9b5e2a418bb839503756",
+        "external_article_ids": [
+          "fa_kes_000574",
+          "fa_kes_000575"
+        ],
+        "labels": [
+          0,
+          1
+        ],
+        "source_rows": [
+          574,
+          575
+        ]
+      }
+    ]
+  },
+  "overlap_detection": {
+    "isot_dataset": "research_v2/output/grouped_dataset.csv",
+    "isot_article_count": 38312,
+    "threshold": 0.8,
+    "candidate_method": "exhaustive_prefix_filter",
+    "candidate_method_exhaustive": true,
+    "cross_dataset_candidate_pair_count": 3698,
+    "exact_normalized_overlap_pair_count": 0,
+    "exact_normalized_overlap_article_count": 0,
+    "near_duplicate_overlap_pair_count": 3,
+    "near_duplicate_overlap_article_count": 3,
+    "overlap_pair_count": 3,
+    "overlap_article_count": 3,
+    "exact_normalized_overlap_pairs": [],
+    "near_duplicate_overlap_pairs": [
+      {
+        "external_article_id": "fa_kes_000226",
+        "isot_article_id": "true_014822",
+        "external_label": 0,
+        "isot_label": 1,
+        "overlap_type": "near_duplicate",
+        "jaccard_similarity": 0.8240740740740741
+      },
+      {
+        "external_article_id": "fa_kes_000307",
+        "isot_article_id": "true_013831",
+        "external_label": 1,
+        "isot_label": 1,
+        "overlap_type": "near_duplicate",
+        "jaccard_similarity": 0.8073878627968337
+      },
+      {
+        "external_article_id": "fa_kes_000535",
+        "isot_article_id": "true_018232",
+        "external_label": 1,
+        "isot_label": 1,
+        "overlap_type": "near_duplicate",
+        "jaccard_similarity": 0.8912655971479501
+      }
+    ],
+    "near_duplicate_pair_sample": [
+      {
+        "external_article_id": "fa_kes_000226",
+        "isot_article_id": "true_014822",
+        "external_label": 0,
+        "isot_label": 1,
+        "overlap_type": "near_duplicate",
+        "jaccard_similarity": 0.8240740740740741
+      },
+      {
+        "external_article_id": "fa_kes_000307",
+        "isot_article_id": "true_013831",
+        "external_label": 1,
+        "isot_label": 1,
+        "overlap_type": "near_duplicate",
+        "jaccard_similarity": 0.8073878627968337
+      },
+      {
+        "external_article_id": "fa_kes_000535",
+        "isot_article_id": "true_018232",
+        "external_label": 1,
+        "isot_label": 1,
+        "overlap_type": "near_duplicate",
+        "jaccard_similarity": 0.8912655971479501
+      }
+    ]
+  },
+  "final": {
+    "article_count": 771,
+    "class_distribution": {
+      "0": 362,
+      "1": 409
+    },
+    "external_article_id_unique": true,
+    "normalized_text_empty_count": 0
+  },
+  "execution_seconds": 44.77767599999788,
+  "output_datasets": {
+    "prepared": {
+      "path": "fa_kes_prepared.csv",
+      "sha256": "952f5b249573755fb26d1567ba8081b683feecfb2d6e2d005b7e136ec46cf0d2",
+      "rows": 771
+    },
+    "overlap_pairs": {
+      "path": "fa_kes_overlap_pairs.csv",
+      "sha256": "eec76377444a09fc9216701b80dec122ce6bc60b906239a9019af459225c2f95",
+      "rows": 3
+    }
+  }
+}
